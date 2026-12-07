@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · Curated Precision</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Space+Mono&family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap">
+<style>
+:root{
+  --taste-ground:#FFFFFF;
+  --taste-field:#F4F4F4;
+  --taste-ink:#161616;
+  --taste-ink-soft:#525252;
+  --taste-ink-faint:#8D8D8D;
+  --taste-line:#E0E0E0;
+  --taste-accent:#413FDE;
+  --taste-accent-press:#2F2DB8;
+  --taste-attention:#E5FE88;
+  --taste-new:#FEC2FF;
+  --taste-sans:'Switzer',ui-sans-serif,system-ui,sans-serif;
+  --taste-mono:'Geist Mono',ui-monospace,monospace;
+  --taste-radius:0px;
+  --taste-ease:cubic-bezier(.2,0,.38,.9);
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+
+<script type="text/plain" id="taste-rules">
+Taste · Curated Precision (Moni direction 01)
+Source: Moodboard 001 in the Moni Portal Figma file, read from its layers (exact values), pieces at 1.27× the board's scale (board 11px = UI 14px)
+
+Feels:  systematic and product-grade; white tiles on light grey, square everything, blue does the work, lime marks the one thing that needs you
+Rules:  - Radius 0 on tiles, fields and buttons; only status tags are pills (999px). Hairlines 1px #E0E0E0; no shadows on UI
+        - Fields fill #F4F4F4 with a 1px #8D8D8D bottom rule only, 40px tall; focus is a 2px #413FDE inset outline
+        - Buttons 48px tall, label left at 16px and icon right; primary #413FDE, secondary #393939, set flush with 0 gap
+        - Data (dates, money, times, counts) in Geist Mono 500 at 13px; headings Switzer 600 at 20/28, -0.01em
+        - Lime #E5FE88 only for attention: a tag or a 3px left edge, one per screen; pink #FEC2FF only for "new"
+        - Hover steps one shade darker in 110ms cubic-bezier(.2,0,.38,.9); selected rows #EEF0FF with a blue checkbox
+Swaps:  IBM Plex Mono → Geist Mono for data (Dec 7: Plex reads as IBM's own brand face). Switzer: Fontshare free licence; Geist Mono: OFL
+Avoid:  rounded tiles or buttons, drop shadows on UI, lime as a button fill, two lime moments on one screen, grey text below #8D8D8D
+Layout · Moodboard 001 rebuilds the Figma board as live frames; reference screenshots are swapped for original Moni frames
+</script>
+
+<template id="board" data-name="Layout · Moodboard 001, live frames (1920×1080, Figma scale)" data-w="1920" data-h="1080">
+  <style>
+    :host{display:block;width:1920px;height:1080px;background:#F2F2F2;font-family:var(--taste-sans);color:var(--taste-ink);position:relative;overflow:hidden}
+    *{box-sizing:border-box}
+    .m{font-family:var(--taste-mono)}
+    /* left content */
+    .content{position:absolute;left:0;top:0;width:640px;height:1080px;padding:118px 64px 0 96px}
+    .eb{font:500 13px/16px var(--taste-sans);letter-spacing:.12em;color:#6B6862}
+    h1{margin:26px 0 0;font-weight:700;font-size:84px;line-height:76px;letter-spacing:-.045em}
+    .lab{margin-top:64px;font:500 13px var(--taste-sans);letter-spacing:.12em;color:#6B6862}
+    .concept{margin-top:26px;font-size:21px;line-height:28px;max-width:510px}
+    .kw{display:grid;grid-template-columns:230px 1fr;row-gap:22px;margin-top:30px;font-size:30px;letter-spacing:-.02em}
+    .ty{display:grid;grid-template-columns:195px 1fr;margin-top:30px;font-size:30px;line-height:36px;letter-spacing:-.02em}
+    .ty b{font-weight:700;letter-spacing:-.03em}.ty span{color:#1E1E1E}
+    /* grid */
+    .grid{position:absolute;left:640px;top:0;width:1280px;height:1080px}
+    .t{position:absolute;overflow:hidden}
+    .pause{position:absolute;right:24px;top:8px;z-index:9;all:unset;position:absolute;right:28px;top:6px;font:500 11px var(--taste-mono);color:#525252;cursor:pointer;padding:4px 8px}
+    .pause:hover,.pause:focus-visible{background:#E0E0E0;outline:none}
+    :host(.paused) *{animation-play-state:paused!important}
+
+    /* F01 phone */
+    .f01{left:32px;top:32px;width:395px;height:508px;background:#413FDE;color:#fff}
+    .f01 .frame{position:absolute;inset:16px;border:1px solid rgba(255,255,255,.28)}
+    .f01 .cap{position:absolute;top:24px;font:500 11px var(--taste-sans)}
+    .phone{position:absolute;left:158px;top:84px;width:375px;height:800px;zoom:.57;background:#141414;border-radius:56px;padding:11px;box-shadow:0 18px 36px rgba(20,20,40,.35)}
+    .scr{width:100%;height:100%;border-radius:46px;overflow:hidden;background:#fff;color:#161616;position:relative;font-family:var(--taste-sans)}
+    .sb{display:flex;justify-content:space-between;padding:16px 30px 0;font:600 14px var(--taste-sans);height:46px;background:#413FDE;color:#fff}
+    .hdr{display:flex;align-items:center;gap:14px;height:56px;padding:0 22px;background:#413FDE;color:#fff}
+    .hdr b{font-size:20px}.hdr small{font-size:13px;opacity:.75}.hdr svg:last-child{margin-left:auto}
+    .pb{padding:18px 20px 0}
+    .pb h2{margin:0;font-size:28px;line-height:34px;font-weight:600;letter-spacing:-.02em}
+    .pb .sub{font-size:12px;color:#525252}
+    .tile{margin-top:16px;background:#F4F4F4;border-left:4px solid #E5FE88;padding:14px 14px 0}
+    .tile .row1{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#525252}
+    .pill{font:500 11px/14px var(--taste-sans);padding:3px 10px;border-radius:999px;background:#E5FE88;color:#2A3300;white-space:nowrap}
+    .tile h3{margin:6px 0 10px;font-size:19px;font-weight:600}
+    .kv{display:grid;grid-template-columns:62px 1fr;row-gap:3px;font-size:12px;color:#525252;padding-bottom:14px}
+    .kv b{font:500 12px var(--taste-mono);color:#161616}
+    .split{display:grid;grid-template-columns:1fr 1fr;margin:0 -14px}
+    .split span{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:14px;font-weight:500;color:#fff}
+    .split .a{background:#413FDE;animation:press 4s infinite}
+    .split .d{background:#393939}
+    @keyframes press{0%,70%,100%{background:#413FDE}76%,84%{background:#23218F}}
+    .wk{display:flex;justify-content:space-between;margin-top:18px;font-weight:600;font-size:16px}.wk small{font:500 12px var(--taste-mono);color:#525252}
+    .days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:8px;position:relative}
+    .days div{border:1px solid #E0E0E0;text-align:center;padding:5px 0 7px;position:relative;z-index:1;transition:color 110ms var(--taste-ease)}
+    .days small{display:block;font-size:10px;color:#525252}.days b{display:block;font:500 15px var(--taste-mono)}
+    .days .on{color:#fff}.days .on small{color:#C9C8F6}
+    .cur{position:absolute;top:0;bottom:0;width:calc((100% - 18px)/7);background:#413FDE;transition:left 240ms var(--taste-ease);z-index:0}
+    .sch{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px}
+    .sch th{text-align:left;font-weight:600;font-size:11px;color:#525252;padding-bottom:6px;border-bottom:1px solid #161616}
+    .sch td{padding:8px 0;border-bottom:1px solid #E0E0E0;vertical-align:top}
+    .sch td:first-child{font:500 12px var(--taste-mono);width:56px}
+    .sch small{display:block;color:#525252;font-size:10px}
+    .tg{font:500 10px/13px var(--taste-sans);padding:2px 8px;border-radius:999px;background:#E0E0E0}
+    .tg.o{background:#fff;box-shadow:inset 0 0 0 1px #161616}.tg.n{background:#FEC2FF}
+    .tb{position:absolute;left:0;right:0;bottom:0;height:84px;border-top:1px solid #E0E0E0;background:#fff;display:grid;grid-template-columns:repeat(4,1fr)}
+    .tb div{display:grid;justify-items:center;align-content:start;padding-top:12px;gap:4px;font-size:10px;color:#525252;transition:color 110ms var(--taste-ease)}
+    .tb div.on{color:#413FDE}
+    .tbi{position:absolute;top:-1px;height:3px;width:25%;background:#413FDE;transition:left 240ms var(--taste-ease)}
+
+    /* F05 desktop nav */
+    .f05{left:443px;top:32px;width:436px;height:500px;background:#fff}
+    .desk{width:872px;height:1000px;zoom:.5;display:grid;grid-template-columns:300px 1fr;font-size:15px}
+    .snav{border-right:1px solid #E0E0E0;padding:24px 0}
+    .snav .brand{padding:0 24px 22px;font-weight:600;font-size:17px}
+    .snav .srch{margin:0 24px 18px;height:40px;background:#F4F4F4;border-bottom:1px solid #8D8D8D;display:flex;align-items:center;gap:10px;padding:0 12px;color:#8D8D8D;font-size:14px}
+    .snav h6{margin:16px 24px 6px;font:500 12px var(--taste-mono);color:#8D8D8D;text-transform:uppercase;letter-spacing:.06em}
+    .snav a{display:flex;justify-content:space-between;padding:10px 24px 10px 21px;border-left:3px solid transparent;color:#525252;text-decoration:none;transition:background 110ms var(--taste-ease),color 110ms var(--taste-ease),border-color 110ms var(--taste-ease)}
+    .snav a.on{background:#E0E0E0;color:#161616;font-weight:600;border-left-color:#413FDE}
+    .snav a i{font:500 12px var(--taste-mono);font-style:normal;color:#8D8D8D}
+    .main{padding:36px 36px 0;background:#F4F4F4}
+    .main .crumb{font-size:13px;color:#525252}
+    .main h2{margin:8px 0 18px;font-size:34px;font-weight:600;letter-spacing:-.02em;transition:opacity 160ms}
+    .ltabs{display:flex;border-bottom:1px solid #E0E0E0;margin-bottom:16px}
+    .ltabs span{padding:10px 16px;color:#525252}.ltabs span:first-child{color:#161616;font-weight:600;box-shadow:inset 0 -2px #413FDE}
+    .mrow{display:grid;grid-template-columns:1fr 110px 100px;align-items:center;background:#fff;padding:14px 16px;border-bottom:1px solid #E0E0E0}
+    .mrow b{font-weight:500;display:block}.mrow small{color:#525252;font-size:13px}.mrow .m{font-weight:500;font-size:14px}
+    .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#E0E0E0;margin-top:24px;border:1px solid #E0E0E0}
+    .kpis div{background:#fff;padding:16px}.kpis small{display:block;color:#525252;font-size:13px}.kpis b{display:inline-block;font-size:32px;font-weight:500;margin-top:6px;letter-spacing:-.02em}
+    .lbl{position:absolute;left:12px;bottom:12px;background:#141414;color:#fff;font:600 10px var(--taste-sans);letter-spacing:.08em;padding:5px 8px}
+
+    /* F11 components */
+    .f11{left:895px;top:32px;width:353px;height:500px;background:#fff;padding:18px 16px;font-size:11px}
+    .ctabs{display:flex;border-bottom:1px solid #E0E0E0;position:relative}
+    .ctabs span{padding:7px 10px;color:#525252;font-size:11px;transition:color 110ms}
+    .ctabs span.on{color:#161616;font-weight:600}
+    .ctabs i{position:absolute;bottom:-1px;height:2px;background:#413FDE;transition:left 240ms var(--taste-ease),width 240ms var(--taste-ease)}
+    .csplit{display:flex;margin-top:14px}
+    .csplit span{height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;color:#fff;font-weight:500}
+    .csplit .a{background:#413FDE;width:150px;transition:background 110ms}.csplit .a.hv{background:#2F2DB8}.csplit .d{background:#393939;width:74px}
+    .fl{margin-top:14px;font-size:9.5px;color:#525252}
+    .fld{margin-top:5px;height:30px;background:#F4F4F4;border-bottom:1px solid #8D8D8D;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font:500 11px var(--taste-sans);transition:box-shadow 110ms}
+    .fld.fc{box-shadow:inset 0 0 0 2px #413FDE}
+    .help{font-size:9px;color:#525252;margin-top:5px}
+    .tags{display:flex;gap:5px;margin-top:10px}
+    .tags span{font:500 9px/12px var(--taste-sans);padding:3px 8px;border-radius:999px;background:#E0E0E0}
+    .note{margin-top:12px;display:flex;align-items:center;gap:8px;background:#FCFFE9;border:1px solid #E5FE88;border-left:3px solid #B8D44A;padding:8px 10px;transform-origin:left;animation:slide 6s infinite}
+    .note b{display:block;font-size:10.5px}.note small{font-size:9px;color:#525252}.note a{margin-left:auto;color:#413FDE;font-size:10px}
+    @keyframes slide{0%{opacity:0;transform:translateX(-8px)}6%,88%{opacity:1;transform:none}96%,100%{opacity:0;transform:translateX(-8px)}}
+    .nav{margin-top:12px}
+    .nav div{display:flex;gap:10px;align-items:center;padding:7px 10px;color:#161616;font-size:10.5px;border-left:3px solid transparent;transition:background 110ms,border-color 110ms}
+    .nav div.on{background:#F4F4F4;border-left-color:#413FDE}
+    .chk{display:flex;gap:40px;margin-top:12px;font-size:10px}
+    .chk span{display:flex;gap:8px;align-items:center}
+    .cb{width:12px;height:12px;border:1px solid #161616;display:inline-block;transition:background 110ms}
+    .cb.on{background:#413FDE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.6L12 5.4' fill='none' stroke='white' stroke-width='1.8'/%3E%3C/svg%3E");border-color:#413FDE}
+    .foot{position:absolute;left:16px;bottom:14px;font:400 8.5px var(--taste-mono);color:#525252}
+
+    /* swatches */
+    .sw{left:32px;width:395px;height:111px;padding:12px 10px;font-size:10px;transition:transform 160ms var(--taste-ease)}
+    .sw b{font-weight:600;font-size:10px}.sw .tok{position:absolute;left:10px;bottom:10px;font:400 9px var(--taste-mono)}.sw .hx{position:absolute;right:10px;bottom:10px;font:400 9px var(--taste-mono)}
+    .sw:hover{transform:translateX(4px)}
+    .ink{position:absolute;right:10px;top:10px;background:#161616;color:#fff;padding:6px 8px;font-size:8.5px;width:84px}.ink small{display:block;font:400 8px var(--taste-mono);opacity:.7;margin-top:3px}
+
+    /* F06 type */
+    .f06{left:443px;top:548px;width:292px;height:156px;background:#E5FE88;padding:14px}
+    .aa{position:absolute;left:12px;top:6px;font-size:66px;font-weight:600;letter-spacing:-.04em;animation:wt 5s ease-in-out infinite}
+    @keyframes wt{0%,100%{font-weight:400}50%{font-weight:800}}
+    .tsp{position:absolute;left:110px;top:16px;font-size:10px;line-height:13px}.tsp b{display:block;font-size:11px}.tsp small{font:400 8.5px var(--taste-mono);display:block;margin-bottom:8px}
+    .f06 hr{position:absolute;left:14px;right:14px;top:110px;margin:0;border:0;border-top:1px solid #161616}
+    .f06 .ft{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;font-size:9px}
+
+    /* F07 icons */
+    .f07{left:443px;top:720px;width:292px;height:328px;background:#fff;padding:16px}
+    .f07 h4{margin:0;font-size:14px;font-weight:600}.f07 p{margin:2px 0 12px;font-size:9px;color:#525252}
+    .ig{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #E0E0E0;border-left:1px solid #E0E0E0}
+    .ig div{height:52px;border-right:1px solid #E0E0E0;border-bottom:1px solid #E0E0E0;display:grid;place-items:center;position:relative;transition:background 110ms var(--taste-ease)}
+    .ig div::after{content:attr(data-n);position:absolute;left:5px;top:4px;font-size:7px;color:#8D8D8D;transition:color 110ms}
+    .ig div.on{background:#413FDE}.ig div.on svg{stroke:#fff}.ig div.on::after{color:#C9C8F6}
+    .ig svg{width:18px;height:18px;fill:none;stroke:#161616;stroke-width:1.5;transition:stroke 110ms}
+
+    /* F16 table */
+    .f16{left:751px;top:548px;width:497px;height:500px;background:#fff;padding:18px 16px}
+    .f16 h4{margin:0;font-size:19px;font-weight:600;letter-spacing:-.01em}.f16 .s{font-size:9.5px;color:#525252;margin-top:2px}
+    .tbar{display:flex;margin-top:12px;height:34px}
+    .tbar .q{flex:1;background:#F4F4F4;border-bottom:1px solid #8D8D8D;display:flex;align-items:center;gap:8px;padding:0 10px;color:#8D8D8D;font-size:10px}
+    .tbar .add{width:80px;background:#413FDE;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 10px;font-size:10.5px;font-weight:500}
+    .dt{width:100%;border-collapse:collapse;font-size:10px}
+    .dt th{background:#E0E0E0;text-align:left;font-weight:600;height:30px;padding:0 8px}
+    .dt td{height:41px;padding:0 8px;border-bottom:1px solid #E0E0E0;transition:background 160ms var(--taste-ease)}
+    .dt td small{display:block;color:#525252;font-size:8.5px}
+    .dt tr.sel td{background:#EEF0FF}
+    .dt .d{font:500 10px var(--taste-mono)}
+    .st{font:500 9px/12px var(--taste-sans);padding:2px 8px;border-radius:999px;background:#E0E0E0}.st.l{background:#E5FE88}.st.p{background:#FEC2FF}
+    .pg{display:flex;justify-content:space-between;align-items:center;height:32px;padding:0 8px;font:400 9px var(--taste-mono);color:#525252;border-bottom:1px solid #E0E0E0}
+    .sel-foot{display:flex;justify-content:space-between;margin-top:12px;font-size:9.5px;color:#525252}.sel-foot a{color:#413FDE}
+    @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+    /* Real device: iPhone 16 frame from Figma (111:4865), screen 353×761 at 12,12, r52. Phone drops below the tile edge and is clipped, like 56:2354 */
+    .phone{position:absolute;left:158px;top:212px;width:377px;height:785px;zoom:.57;background:none;border-radius:0;padding:0;box-shadow:none;filter:drop-shadow(0 18px 30px rgba(20,20,40,.35))}
+    .phone::after{content:"";position:absolute;left:-3px;top:0;width:383px;height:785px;background:url(iphone16.png) 0 0/383px 785px no-repeat;pointer-events:none;z-index:20}
+    .phone>.scr{position:absolute;left:12px;top:12px;width:375px;height:809px;transform:scale(.94134);transform-origin:0 0;border-radius:55px}
+  </style>
+  <button class="pause" type="button" aria-pressed="false">Pause motion</button>
+
+  <div class="content">
+    <div class="eb">DIRECTION 01</div>
+    <h1>Curated<br>Precision</h1>
+    <div class="lab">CONCEPT</div>
+    <p class="concept">A systematic, product-grade interface built on the logic of IBM Carbon: square tiles, grey fields, line tabs and data tables, set in the Moni palette. Every item has a fixed place, and lime marks the one thing that needs you.</p>
+    <div class="lab">KEYWORDS</div>
+    <div class="kw"><span>Systematic</span><span>Precise</span><span>Structured</span><span>Confident</span></div>
+    <div class="lab">TYPOGRAPHY</div>
+    <div class="ty"><span><b>Switzer</b><br>(Primary)</span><span class="m" style="font-size:29px">Geist Mono<br><span style="font-family:var(--taste-sans)">(Data)</span></span></div>
+  </div>
+
+  <div class="grid">
+    <!-- F01 -->
+    <div class="t f01"><div class="frame"></div><span class="cap" style="left:28px">Talent / Mobile</span><span class="cap" style="right:28px;opacity:.85">Icons · square line, 1.5px</span>
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="hdr"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.6"><path d="M3 5h14M3 10h14M3 15h14"/></svg><b>Moni</b><small>Talent</small><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="11" cy="11" r="9"/><circle cx="11" cy="9" r="3"/><path d="M5.5 17a6.5 6.5 0 0 1 11 0"/></svg></div>
+        <div class="pb">
+          <h2>Waiting for you</h2><div class="sub">1 assignment needs your answer</div>
+          <div class="tile"><div class="row1"><span>New assignment</span><span class="pill">Reply by Fri</span></div><h3>Produktkatalog foto</h3>
+            <div class="kv"><span>Client</span><b>Företag A</b><span>Dates</span><b>12–14 Jan</b><span>Your fee</span><b>16 800 SEK</b></div>
+            <div class="split"><span class="a">Accept <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><span class="d">Decline</span></div></div>
+          <div class="wk">This week <small>3 tasks</small></div>
+          <div class="days" id="days"><i class="cur"></i><div><small>Mo</small><b>7</b></div><div><small>Tu</small><b>8</b></div><div><small>We</small><b>9</b></div><div><small>Th</small><b>10</b></div><div><small>Fr</small><b>11</b></div><div><small>Sa</small><b>12</b></div><div><small>Su</small><b>13</b></div></div>
+          <table class="sch"><tr><th>Time</th><th>Task</th><th style="text-align:right">Status</th></tr>
+            <tr><td>09:00</td><td>Shoot prep call<small>Produktkatalog foto</small></td><td style="text-align:right"><span class="tg">Booked</span></td></tr>
+            <tr><td>11:30</td><td>Upload selects<small>Spring lookbook</small></td><td style="text-align:right"><span class="tg o">Due today</span></td></tr>
+            <tr><td>15:00</td><td>Client feedback<small>Spring lookbook</small></td><td style="text-align:right"><span class="tg n">New</span></td></tr></table>
+        </div>
+        <div class="tb" id="tb"><i class="tbi"></i>
+          <div class="on"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 15V10a5 5 0 0 1 10 0v5l1.5 2h-13zM9 19h4"/></svg>Waiting</div>
+          <div><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="4" width="12" height="15"/><path d="M8 4V2.5h6V4M8 10l2 2 4-4"/></svg>Tasks</div>
+          <div><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="5" width="15" height="13"/><path d="M3.5 9h15M7.5 3v4M14.5 3v4"/></svg>Calendar</div>
+          <div><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 6.5h15v12h-15zM3.5 6.5l11-3v3"/><rect x="13" y="10.5" width="5.5" height="4"/></svg>Payouts</div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- F05 desktop -->
+    <div class="t f05"><div class="desk">
+      <div class="snav" id="snav"><div class="brand">Moni Portal</div><div class="srch"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#161616" stroke-width="1.4"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>Find</div>
+        <h6>Today</h6><a class="on" data-t="Waiting for you">Waiting for you <i>5</i></a>
+        <h6>Work</h6><a data-t="Quotes">Quotes <i>12</i></a><a data-t="Projects">Projects <i>8</i></a><a data-t="Outreach approval">Outreach approval <i>2</i></a>
+        <h6>Records</h6><a data-t="Talents">Talents</a><a data-t="Companies">Companies</a><a data-t="Prices">Prices</a>
+        <h6>Overview</h6><a data-t="Calendar">Calendar</a><a data-t="Sales activity">Sales activity</a></div>
+      <div class="main"><div class="crumb">Admin · Portal</div><h2 id="ptitle">Waiting for you</h2>
+        <div class="ltabs"><span>All</span><span>To approve</span><span>Bookings</span><span>Deliveries</span></div>
+        <div class="mrow"><div><b>Quote to approve</b><small>Konsult · rev 2</small></div><span>Stina F.</span><span class="m">Today</span></div>
+        <div class="mrow"><div><b>Outreach draft</b><small>Spring lookbook pitch</small></div><span>Agent</span><span class="m">Dec 11</span></div>
+        <div class="mrow"><div><b>Booking to confirm</b><small>Produktkatalog foto</small></div><span>Elin K.</span><span class="m">Dec 14</span></div>
+        <div class="mrow"><div><b>Delivery to publish</b><small>Företag B · 3 links</small></div><span>Moni</span><span class="m">Dec 15</span></div>
+        <div class="mrow"><div><b>Talent profile to link</b><small>Calendar blocked</small></div><span>Admin</span><span class="m">Dec 16</span></div>
+        <div class="kpis"><div><small>Waiting</small><b class="m">5</b></div><div><small>Due today</small><b class="m">1</b></div><div><small>Open quotes</small><b class="m">12</b></div><div><small>Pipeline</small><b class="m" id="pipe">482 000</b><small>SEK</small></div></div>
+      </div></div><span class="lbl">MONI PORTAL · DESKTOP</span></div>
+
+    <!-- F11 components -->
+    <div class="t f11">
+      <div class="ctabs" id="ctabs"><span class="on">To respond</span><span>Upcoming</span><span>History</span><i></i></div>
+      <div class="csplit"><span class="a" id="cacc">Accept assignment <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><span class="d">Decline</span></div>
+      <div class="fl">Budget range</div><div class="fld" id="cfld">40 000 – 60 000 SEK <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#161616" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg></div>
+      <div class="help">An estimate is fine. Moni confirms the price.</div>
+      <div class="tags"><span style="background:#E5FE88">Waiting on you</span><span style="background:#FEC2FF">New</span><span>Draft</span><span>Booked</span></div>
+      <div class="note"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 1.5L15 14H1z" fill="#161616"/><path d="M8 6v4M8 11.5v1" stroke="#E5FE88" stroke-width="1.4"/></svg><div><b>Quote waiting for your approval</b><small>Spring lookbook · valid to Dec 18</small></div><a>Review</a></div>
+      <div class="nav" id="cnav">
+        <div class="on"><svg width="13" height="13" viewBox="0 0 22 22" fill="none" stroke="#161616" stroke-width="1.6"><path d="M6 15V10a5 5 0 0 1 10 0v5l1.5 2h-13zM9 19h4"/></svg>Waiting for you</div>
+        <div><svg width="13" height="13" viewBox="0 0 22 22" fill="none" stroke="#161616" stroke-width="1.6"><rect x="5" y="4" width="12" height="15"/><path d="M8 10l2 2 4-4"/></svg>Tasks &amp; projects</div>
+        <div><svg width="13" height="13" viewBox="0 0 22 22" fill="none" stroke="#161616" stroke-width="1.6"><rect x="3.5" y="5" width="15" height="13"/><path d="M3.5 9h15"/></svg>Calendar</div>
+        <div><svg width="13" height="13" viewBox="0 0 22 22" fill="none" stroke="#161616" stroke-width="1.6"><path d="M3.5 6.5h15v12h-15z"/></svg>Payouts</div></div>
+      <div class="chk"><span><i class="cb on" id="cb1"></i>Visible to client</span><span><i class="cb" id="cb2"></i>Internal note</span></div>
+      <div class="foot">radius 0 · 1px rule · 2px focus · 8px grid</div>
+    </div>
+
+    <!-- swatches -->
+    <div class="t sw" style="top:556px;background:#413FDE;color:#fff"><b>Blue</b><span class="tok">$interactive</span><span class="hx">#413FDE</span></div>
+    <div class="t sw" style="top:683px;background:#E5FE88"><b>Lime</b><span class="tok">$support-attention</span><span class="hx">#E5FE88</span></div>
+    <div class="t sw" style="top:810px;background:#FEC2FF"><b>Pink</b><span class="tok">$highlight-new</span><span class="hx">#FEC2FF</span></div>
+    <div class="t sw" style="top:937px;background:#F9F7F3"><b>Paper</b><span class="ink">Ink · text only<small>$text-primary</small></span><span class="tok">$background</span><span class="hx">#F9F7F3</span></div>
+
+    <!-- F06 type -->
+    <div class="t f06"><div class="aa">Aa</div><div class="tsp"><b>Heading 04</b><small>28/36 · semibold</small><b style="font-weight:400">Body 01</b><small>14/20 · regular</small></div><hr><div class="ft"><b>Switzer</b><span class="m">Geist Mono · data</span></div></div>
+
+    <!-- F07 icons -->
+    <div class="t f07"><h4>Icons</h4><p>Square line set, 1.5px stroke on a 16px grid. Same weight in nav, tables and tabs.</p>
+      <div class="ig" id="ig">
+        <div data-n="bell"><svg viewBox="0 0 20 20"><path d="M5 14V9a5 5 0 0 1 10 0v5l1.5 2h-13zM8 18h4"/></svg></div>
+        <div data-n="task"><svg viewBox="0 0 20 20"><rect x="4" y="3" width="12" height="15"/><path d="M7 9.5l2 2 4-4"/></svg></div>
+        <div data-n="calendar"><svg viewBox="0 0 20 20"><rect x="3" y="4.5" width="14" height="12"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4"/></svg></div>
+        <div data-n="wallet"><svg viewBox="0 0 20 20"><path d="M3 6h14v11H3zM3 6l10-3v3"/><rect x="12" y="9.5" width="5" height="4"/></svg></div>
+        <div data-n="user"><svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.5"/><path d="M3.5 17.5a6.5 6.5 0 0 1 13 0"/></svg></div>
+        <div data-n="search"><svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5"/><path d="M12.5 12.5L17 17"/></svg></div>
+        <div data-n="filter"><svg viewBox="0 0 20 20"><path d="M3 4h14l-5.5 7v5l-3 1.5V11z"/></svg></div>
+        <div data-n="add"><svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></div>
+        <div data-n="document"><svg viewBox="0 0 20 20"><path d="M5 2.5h7l3.5 3.5v11.5H5zM12 2.5V6h3.5M8 10h5M8 13h5"/></svg></div>
+        <div data-n="camera"><svg viewBox="0 0 20 20"><path d="M2.5 6h4l1.5-2h4l1.5 2h4v10.5h-15z"/><circle cx="10" cy="11" r="3"/></svg></div>
+        <div data-n="chat"><svg viewBox="0 0 20 20"><path d="M3 4h14v10H8l-4 3v-3H3z"/></svg></div>
+        <div data-n="settings"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="2.5"/><path d="M10 2v3M10 15v3M2 10h3M15 10h3M4.3 4.3l2.1 2.1M13.6 13.6l2.1 2.1M4.3 15.7l2.1-2.1M13.6 6.4l2.1-2.1"/></svg></div>
+        <div data-n="checkmark"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg></div>
+        <div data-n="warning"><svg viewBox="0 0 20 20"><path d="M10 2.5L18 17H2z"/><path d="M10 8v4.5M10 14.5v.5"/></svg></div>
+        <div data-n="upload"><svg viewBox="0 0 20 20"><path d="M10 13V3M6 7l4-4 4 4M3 17h14"/></svg></div>
+        <div data-n="arrow"><svg viewBox="0 0 20 20"><path d="M3 10h13M12 6l4 4-4 4"/></svg></div>
+      </div></div>
+
+    <!-- F16 table -->
+    <div class="t f16"><h4>Waiting for you</h4><div class="s">Admin · 5 items need an action, 1 due today</div>
+      <div class="tbar"><div class="q"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#161616" stroke-width="1.4"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>Search items</div><div class="add">Assign <span style="font-size:14px">+</span></div></div>
+      <table class="dt" id="dt"><tr><th style="width:12px"><i class="cb"></i></th><th>Item</th><th>Who</th><th>Due</th><th>Status</th></tr>
+        <tr><td><i class="cb"></i></td><td>Quote to approve<small>Konsult · GRACE · rev 2</small></td><td>Stina F.</td><td class="d">Today</td><td><span class="st l">Waiting</span></td></tr>
+        <tr><td><i class="cb"></i></td><td>Outreach draft<small>Spring lookbook pitch</small></td><td>Agent</td><td class="d">Dec 11</td><td><span class="st">Review</span></td></tr>
+        <tr><td><i class="cb"></i></td><td>Booking to confirm<small>Produktkatalog foto</small></td><td>Elin K.</td><td class="d">Dec 14</td><td><span class="st">Pending</span></td></tr>
+        <tr><td><i class="cb"></i></td><td>Delivery to publish<small>Företag B · 3 links</small></td><td>Moni</td><td class="d">Dec 15</td><td><span class="st p">Ready</span></td></tr>
+        <tr><td><i class="cb"></i></td><td>Talent profile to link<small>Calendar blocked</small></td><td>Admin</td><td class="d">Dec 16</td><td><span class="st">Blocked</span></td></tr></table>
+      <div class="pg"><span>Items per page: 5</span><span>1–5 of 5 items</span></div>
+      <div class="sel-foot"><span id="selc">1 selected</span><a>Approve</a></div>
+    </div>
+  </div>
+</template>
+<script>taste.setup('board',(root,host)=>{
+  const R=matchMedia('(prefers-reduced-motion: reduce)').matches;const $=s=>root.querySelector(s),$$=s=>[...root.querySelectorAll(s)];
+  let paused=false;const btn=$('.pause');btn.onclick=()=>{paused=!paused;host.classList.toggle('paused',paused);btn.textContent=paused?'Play motion':'Pause motion';btn.setAttribute('aria-pressed',paused)};
+  const loop=(ms,fn)=>{fn(0);if(R)return;let i=0;const id=setInterval(()=>{if(!paused)fn(++i)},ms);ids.push(id)};const ids=[];
+  // phone: day cursor walks, tab bar steps
+  const days=$$('#days div'),cur=$('#days .cur');
+  loop(1400,i=>{const d=[3,4,5,6,0,1,2][i%7];days.forEach((x,j)=>x.classList.toggle('on',j===d));cur.style.left=`calc(${d} * ((100% - 18px)/7 + 3px))`});
+  const tabs=$$('#tb > div'),tbi=$('.tbi');loop(2800,i=>{const k=i%4;tabs.forEach((x,j)=>x.classList.toggle('on',j===k));tbi.style.left=k*25+'%'});
+  // desktop: nav steps, title follows
+  const links=$$('#snav a'),pt=$('#ptitle');loop(2000,i=>{const k=[0,1,2,3,4,5][i%6];links.forEach((a,j)=>a.classList.toggle('on',j===k));pt.style.opacity=0;setTimeout(()=>{pt.textContent=links[k].dataset.t;pt.style.opacity=1},140)});
+  // components: tab underline, focus, hover, nav, checkbox
+  const ct=$$('#ctabs span'),ci=$('#ctabs i');loop(2200,i=>{const k=i%3;ct.forEach((x,j)=>x.classList.toggle('on',j===k));ci.style.left=ct[k].offsetLeft+'px';ci.style.width=ct[k].offsetWidth+'px'});
+  loop(1800,i=>{$('#cfld').classList.toggle('fc',i%2===1);$('#cacc').classList.toggle('hv',i%3===2)});
+  const cn=$$('#cnav div');loop(1600,i=>{cn.forEach((x,j)=>x.classList.toggle('on',j===i%4))});
+  loop(2400,i=>{$('#cb2').classList.toggle('on',i%2===1)});
+  // icons: highlight walks
+  const ig=$$('#ig div');loop(700,i=>{ig.forEach((x,j)=>x.classList.toggle('on',j===i%ig.length))});
+  // table: selection walks, count updates
+  const rows=$$('#dt tr').slice(1);loop(1500,i=>{const n=(i%5);rows.forEach((r,j)=>{const on=j<=n&&j>=Math.max(0,n-1);r.classList.toggle('sel',on);r.querySelector('.cb').classList.toggle('on',on)});$('#selc').textContent=(n===0?1:2)+' selected'});
+  const pipe=$('#pipe');let v=482000;loop(1200,i=>{if(i){v+=[4000,-2000,6500,1500][i%4];pipe.textContent=v.toLocaleString('sv-SE')}});
+  return ()=>ids.forEach(clearInterval);
+});</script>
+
+
+<!-- ───────── Palette ───────── -->
+<template id="palette" data-name="Palette · Curated Precision" data-w="640">
+  <style>
+    :host{display:block;background:var(--taste-ground);font-family:var(--taste-sans);color:var(--taste-ink);padding:24px}
+    .strip{display:flex;height:120px;border:1px solid var(--taste-line)}
+    .strip i{display:block}
+    dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin:20px 0 0}
+    dl div{display:grid;grid-template-columns:28px 1fr;gap:2px 12px;align-items:start}
+    dt{grid-row:span 2;width:28px;height:28px;border:1px solid rgba(0,0,0,.08)}
+    dd{margin:0;font-size:13px;line-height:18px;color:var(--taste-ink-soft)}
+    dd b{font:500 13px/18px var(--taste-mono);color:var(--taste-ink)}
+  </style>
+  <div class="strip">
+    <i style="flex:44;background:#FFFFFF"></i><i style="flex:14;background:#413FDE"></i><i style="flex:8;background:#F4F4F4"></i>
+    <i style="flex:6;background:#161616"></i><i style="flex:5;background:#E5FE88"></i><i style="flex:5;background:#E0E0E0"></i>
+    <i style="flex:4;background:#525252"></i><i style="flex:3;background:#FEC2FF"></i><i style="flex:3;background:#F9F7F3"></i>
+    <i style="flex:2;background:#EEF0FF"></i><i style="flex:2;background:#393939"></i>
+  </div>
+  <dl>
+    <div><dt style="background:#FFFFFF"></dt><dd><b>#FFFFFF</b> tile</dd><dd>every panel, table and card</dd></div>
+    <div><dt style="background:#413FDE"></dt><dd><b>#413FDE</b> interactive</dd><dd>primary button, links, checkbox, shell</dd></div>
+    <div><dt style="background:#F4F4F4"></dt><dd><b>#F4F4F4</b> field and page</dd><dd>inputs, toolbar search, app ground</dd></div>
+    <div><dt style="background:#161616"></dt><dd><b>#161616</b> ink</dd><dd>headings, body, device</dd></div>
+    <div><dt style="background:#E5FE88"></dt><dd><b>#E5FE88</b> attention</dd><dd>the one tile or tag that needs you</dd></div>
+    <div><dt style="background:#E0E0E0"></dt><dd><b>#E0E0E0</b> rule</dd><dd>1px hairlines, tag fill for neutral</dd></div>
+    <div><dt style="background:#525252"></dt><dd><b>#525252</b> ink soft</dd><dd>labels, meta lines, table heads</dd></div>
+    <div><dt style="background:#FEC2FF"></dt><dd><b>#FEC2FF</b> new</dd><dd>"New" and "Ready" tags only</dd></div>
+    <div><dt style="background:#EEF0FF"></dt><dd><b>#EEF0FF</b> selected</dd><dd>selected table row</dd></div>
+    <div><dt style="background:#393939"></dt><dd><b>#393939</b> secondary</dd><dd>the dark half of a split action</dd></div>
+  </dl>
+</template>
+
+<!-- ───────── Fonts ───────── -->
+<template id="fonts" data-name="Fonts · Switzer and Geist Mono" data-w="640">
+  <style>
+    :host{display:block;background:var(--taste-ground);color:var(--taste-ink);padding:24px}
+    .row{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--taste-line)}
+    .row:first-child{border-top:0;padding-top:0}
+    .aa{font-size:104px;line-height:1;letter-spacing:-.03em}
+    .abc{font-size:15px;line-height:22px;word-break:break-all;color:var(--taste-ink-soft)}
+    ul{list-style:none;margin:12px 0 0;padding:0;font-size:14px;line-height:24px}
+    ul span{color:var(--taste-ink-faint);font:12px var(--taste-mono)}
+    .name{font:500 12px/16px var(--taste-mono);color:var(--taste-ink-soft);margin-top:10px}
+    .s{font-family:var(--taste-sans)} .m{font-family:var(--taste-mono)}
+  </style>
+  <div class="row s">
+    <div><div class="aa" style="font-weight:600">Aa</div><div class="name">Switzer · primary</div></div>
+    <div><div class="abc">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 åäö</div>
+      <ul><li style="font-weight:400">Regular 400 <span>body, table cells, field values</span></li>
+          <li style="font-weight:500">Medium 500 <span>buttons, row titles, tags</span></li>
+          <li style="font-weight:600">Semibold 600 <span>headings, table heads, tab label on</span></li></ul></div>
+  </div>
+  <div class="row m">
+    <div><div class="aa" style="font-size:88px">Aa</div><div class="name">Geist Mono · data</div></div>
+    <div><div class="abc">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+      <ul><li style="font-weight:400">Regular 400 <span>tokens, pagination, footnotes</span></li>
+          <li style="font-weight:500">Medium 500 <span>dates, times, money, counts</span></li></ul></div>
+  </div>
+</template>
+
+<!-- ───────── Type scale ───────── -->
+<template id="type" data-name="Type scale · Curated Precision" data-w="640">
+  <style>
+    :host{display:block;background:var(--taste-ground);color:var(--taste-ink);padding:24px;font-family:var(--taste-sans)}
+    .r{display:grid;grid-template-columns:1fr 210px;gap:16px;align-items:baseline;padding:12px 0;border-top:1px solid var(--taste-line)}
+    .r:first-child{border-top:0;padding-top:0}
+    .l{font:12px/16px var(--taste-mono);color:var(--taste-ink-faint);text-align:right}
+  </style>
+  <div class="r"><div style="font-weight:600;font-size:40px;line-height:44px;letter-spacing:-.02em">Curated work</div><div class="l">display · 600 · 40/44 · −0.02em</div></div>
+  <div class="r"><div style="font-weight:600;font-size:20px;line-height:28px;letter-spacing:-.01em">Waiting for you</div><div class="l">heading · 600 · 20/28 · −0.01em</div></div>
+  <div class="r"><div style="font-weight:500;font-size:15px;line-height:20px">Quote to approve</div><div class="l">row title · 500 · 15/20 · 0</div></div>
+  <div class="r"><div style="font-size:14px;line-height:20px">An estimate is fine. Moni confirms the price.</div><div class="l">body · 400 · 14/20 · 0</div></div>
+  <div class="r"><div style="font-size:12px;line-height:16px;color:var(--taste-ink-soft)">Budget range</div><div class="l">label · 400 · 12/16 · 0</div></div>
+  <div class="r"><div style="font:500 13px/18px var(--taste-mono)">Dec 14 · 09:00 · 16 800 SEK</div><div class="l">data · Geist Mono 500 · 13/18</div></div>
+  <div class="r"><div style="font:500 11px/14px var(--taste-sans)"><span style="background:#E5FE88;padding:3px 9px;border-radius:999px">Waiting</span></div><div class="l">tag · 500 · 11/14 · pill</div></div>
+</template>
+
+<!-- ───────── Signature ───────── -->
+<template id="signature" data-name="Signature · assignment tile, flush split action and square week" data-w="920">
+  <style>
+    :host{display:block;background:var(--taste-accent);padding:40px;font-family:var(--taste-sans);color:var(--taste-ink)}
+    .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1px;background:var(--taste-line);border:1px solid var(--taste-line)}
+    .pane{background:#fff;padding:24px}
+    h2{margin:0;font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em}
+    .sub{font-size:12px;line-height:16px;color:var(--taste-ink-soft);margin-top:2px}
+    .tile{margin-top:20px;background:var(--taste-field);border-left:3px solid var(--taste-attention);padding:16px 16px 0 16px}
+    .top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--taste-ink-soft)}
+    .tag{font:500 11px/14px var(--taste-sans);padding:3px 9px;border-radius:999px;background:var(--taste-attention);color:#2A3300}
+    .title{font-size:18px;line-height:24px;font-weight:600;margin:6px 0 12px}
+    .kv{display:grid;grid-template-columns:72px 1fr;row-gap:6px;font-size:13px;line-height:18px;padding-bottom:16px}
+    .kv dt{color:var(--taste-ink-soft)} .kv dd{margin:0;font:500 13px/18px var(--taste-mono)}
+    .split{display:grid;grid-template-columns:1fr 1fr;margin:0 -16px}
+    button{all:unset;box-sizing:border-box;height:48px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;font:500 14px var(--taste-sans);cursor:pointer;transition:background 110ms var(--taste-ease)}
+    button:focus-visible{outline:2px solid #fff;outline-offset:-4px;box-shadow:inset 0 0 0 1px var(--taste-accent)}
+    .pri{background:var(--taste-accent);color:#fff}.pri:hover{background:var(--taste-accent-press)}.pri:active{background:#23218F}
+    .sec{background:#393939;color:#fff}.sec:hover{background:#4C4C4C}.sec:active{background:#6F6F6F}
+    .more{display:flex;justify-content:space-between;margin-top:16px;font-size:13px;color:var(--taste-ink-soft)}
+    .more b{font:500 13px var(--taste-mono);color:var(--taste-ink)}
+    .more a{color:var(--taste-accent);text-decoration:none}.more a:hover{text-decoration:underline}.more a:focus-visible{outline:2px solid var(--taste-accent)}
+    .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:20px}
+    .d{border:1px solid var(--taste-line);padding:8px 0 10px;text-align:center}
+    .d small{display:block;font-size:11px;color:var(--taste-ink-soft)}
+    .d b{display:block;font:500 16px/22px var(--taste-mono);margin-top:2px}
+    .d.on{background:var(--taste-accent);border-color:var(--taste-accent);color:#fff}.d.on small{color:#C9C8F6}
+    .d i{display:block;width:4px;height:4px;margin:4px auto 0;background:var(--taste-ink)}
+    .d.on i{background:var(--taste-attention)}
+    table{width:100%;border-collapse:collapse;margin-top:20px;font-size:13px}
+    th{font-weight:600;text-align:left;font-size:12px;color:var(--taste-ink-soft);padding:0 0 8px;border-bottom:1px solid var(--taste-ink)}
+    td{padding:11px 0;border-bottom:1px solid var(--taste-line);vertical-align:top}
+    td.t{font:500 13px var(--taste-mono);width:64px}
+    td small{display:block;color:var(--taste-ink-soft);font-size:12px;margin-top:2px}
+    .st{font:500 11px/14px var(--taste-sans);padding:3px 9px;border-radius:999px;background:var(--taste-line);white-space:nowrap}
+    .st.n{background:var(--taste-new)} .st.o{background:#fff;box-shadow:inset 0 0 0 1px var(--taste-ink)}
+  </style>
+  <div class="wrap">
+    <div class="pane">
+      <h2>Waiting for you</h2><div class="sub">1 assignment needs your answer</div>
+      <div class="tile">
+        <div class="top"><span>New assignment</span><span class="tag">Reply by Fri</span></div>
+        <div class="title">Produktkatalog foto</div>
+        <dl class="kv"><dt>Client</dt><dd>Företag A</dd><dt>Dates</dt><dd>12–14 Jan</dd><dt>Your fee</dt><dd>16 800 SEK</dd></dl>
+        <div class="split">
+          <button class="pri" type="button">Accept assignment <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+          <button class="sec" type="button">Decline <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+        </div>
+      </div>
+      <div class="more"><span>Answer by <b>Fri 12 Dec · 17:00</b></span><a href="#" onclick="return false">2 earlier requests</a></div>
+    </div>
+    <div class="pane">
+      <h2>This week</h2><div class="sub">3 tasks · week 50</div>
+      <div class="week">
+        <div class="d"><small>Mo</small><b>7</b></div><div class="d"><small>Tu</small><b>8</b></div><div class="d"><small>We</small><b>9</b><i></i></div>
+        <div class="d on"><small>Th</small><b>10</b><i></i></div><div class="d"><small>Fr</small><b>11</b></div><div class="d"><small>Sa</small><b>12</b><i></i></div><div class="d"><small>Su</small><b>13</b></div>
+      </div>
+      <table>
+        <tr><th>Time</th><th>Task</th><th style="text-align:right">Status</th></tr>
+        <tr><td class="t">09:00</td><td>Shoot prep call<small>Spring lookbook</small></td><td style="text-align:right"><span class="st">Booked</span></td></tr>
+        <tr><td class="t">11:30</td><td>Upload selects<small>Produktkatalog foto</small></td><td style="text-align:right"><span class="st o">Due today</span></td></tr>
+        <tr><td class="t">15:00</td><td>Client feedback<small>Spring lookbook</small></td><td style="text-align:right"><span class="st n">New</span></td></tr>
+      </table>
+    </div>
+  </div>
+</template>
+
+<!-- ───────── Buttons ───────── -->
+<template id="buttons" data-name="Button · primary, secondary and ghost; rest, hover, press, focus, disabled" data-w="660">
+  <style>
+    :host{display:block;background:var(--taste-ground);padding:24px;font-family:var(--taste-sans);color:var(--taste-ink)}
+    .g{display:grid;grid-template-columns:76px repeat(5,minmax(0,1fr));gap:8px;align-items:center}
+    .h{font:12px var(--taste-mono);color:var(--taste-ink-faint)}
+    button{all:unset;box-sizing:border-box;width:100%;height:48px;padding:0 12px 0 16px;display:flex;align-items:center;justify-content:space-between;font:500 14px var(--taste-sans);cursor:pointer;transition:background 110ms var(--taste-ease),color 110ms var(--taste-ease)}
+    .p{background:#413FDE;color:#fff}.p:hover,.p.hv{background:#2F2DB8}.p:active,.p.pr{background:#23218F}
+    .s{background:#393939;color:#fff}.s:hover,.s.hv{background:#4C4C4C}.s:active,.s.pr{background:#6F6F6F}
+    .t{color:#413FDE}.t:hover,.t.hv{background:#E8E8E8;color:#2F2DB8}.t:active,.t.pr{background:#C6C6C6}
+    button:focus-visible,.fc{outline:2px solid #413FDE;outline-offset:-2px;box-shadow:inset 0 0 0 3px #fff}
+    .d{background:#C6C6C6!important;color:#8D8D8D!important;cursor:not-allowed}.t.d{background:none!important}
+    svg{flex:none}
+  </style>
+  <div class="g">
+    <span></span><span class="h">rest</span><span class="h">hover</span><span class="h">press</span><span class="h">focus</span><span class="h">disabled</span>
+    <span class="h">primary</span>
+    <button class="p" type="button">Assign <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3v10M3 8h10"/></svg></button>
+    <button class="p hv" type="button" tabindex="-1">Assign <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3v10M3 8h10"/></svg></button>
+    <button class="p pr" type="button" tabindex="-1">Assign <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3v10M3 8h10"/></svg></button>
+    <button class="p fc" type="button" tabindex="-1">Assign <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3v10M3 8h10"/></svg></button>
+    <button class="p d" type="button" disabled>Assign <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3v10M3 8h10"/></svg></button>
+    <span class="h">secondary</span>
+    <button class="s" type="button">Decline</button><button class="s hv" type="button" tabindex="-1">Decline</button><button class="s pr" type="button" tabindex="-1">Decline</button><button class="s fc" type="button" tabindex="-1">Decline</button><button class="s d" type="button" disabled>Decline</button>
+    <span class="h">ghost</span>
+    <button class="t" type="button">Review</button><button class="t hv" type="button" tabindex="-1">Review</button><button class="t pr" type="button" tabindex="-1">Review</button><button class="t fc" type="button" tabindex="-1">Review</button><button class="t d" type="button" disabled>Review</button>
+  </div>
+</template>
+
+<!-- ───────── Tabs and tags ───────── -->
+<template id="tabs" data-name="Tabs and tags · line tabs, status tags" data-w="520">
+  <style>
+    :host{display:block;background:var(--taste-ground);padding:24px;font-family:var(--taste-sans);color:var(--taste-ink)}
+    [role=tablist]{display:flex;border-bottom:1px solid var(--taste-line)}
+    [role=tab]{all:unset;cursor:pointer;padding:12px 16px 11px;font-size:14px;color:var(--taste-ink-soft);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color 110ms var(--taste-ease),border-color 110ms var(--taste-ease)}
+    [role=tab]:hover{color:var(--taste-ink);border-bottom-color:#8D8D8D}
+    [role=tab][aria-selected=true]{color:var(--taste-ink);font-weight:600;border-bottom-color:var(--taste-accent)}
+    [role=tab]:focus-visible{outline:2px solid var(--taste-accent);outline-offset:-2px}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+    .tag{font:500 12px/16px var(--taste-sans);padding:4px 10px;border-radius:999px;background:var(--taste-line);color:var(--taste-ink)}
+    .a{background:#E5FE88;color:#2A3300}.n{background:#FEC2FF;color:#4A1A4B}.i{background:#EEF0FF;color:#2F2DB8}.o{background:#fff;box-shadow:inset 0 0 0 1px var(--taste-ink)}
+  </style>
+  <div role="tablist">
+    <button role="tab" aria-selected="true" type="button">To respond</button>
+    <button role="tab" aria-selected="false" type="button">Upcoming</button>
+    <button role="tab" aria-selected="false" type="button">History</button>
+  </div>
+  <div class="tags"><span class="tag a">Waiting on you</span><span class="tag n">New</span><span class="tag i">In review</span><span class="tag">Draft</span><span class="tag">Booked</span><span class="tag o">Blocked</span></div>
+</template>
+<script>taste.setup('tabs',(root)=>{const tabs=[...root.querySelectorAll('[role=tab]')];tabs.forEach(t=>t.addEventListener('click',()=>tabs.forEach(x=>x.setAttribute('aria-selected',x===t))));});</script>
+
+<!-- ───────── Fields ───────── -->
+<template id="field" data-name="Field · text, focus, select, checkbox" data-w="520">
+  <style>
+    :host{display:block;background:var(--taste-ground);padding:24px;font-family:var(--taste-sans);color:var(--taste-ink)}
+    label{display:block;font-size:12px;line-height:16px;color:var(--taste-ink-soft);margin-bottom:8px}
+    .f{margin-bottom:20px}
+    input,select{all:unset;box-sizing:border-box;width:100%;height:40px;padding:0 16px;background:var(--taste-field);border-bottom:1px solid #8D8D8D;font:14px var(--taste-sans);color:var(--taste-ink);transition:background 110ms var(--taste-ease)}
+    input:hover,select:hover{background:#E8E8E8}
+    input:focus-visible,select:focus-visible,.fc{outline:2px solid var(--taste-accent);outline-offset:-2px}
+    input::placeholder{color:#8D8D8D}
+    .num{font-family:var(--taste-mono);font-weight:500}
+    .sel{position:relative}.sel svg{position:absolute;right:14px;top:12px;pointer-events:none}
+    .help{font-size:12px;line-height:16px;color:var(--taste-ink-soft);margin-top:6px}
+    .checks{display:flex;gap:32px}
+    .c{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer;margin:0;color:var(--taste-ink)}
+    .c input{all:unset;width:16px;height:16px;box-sizing:border-box;border:1px solid var(--taste-ink);display:grid;place-items:center}
+    .c input:checked{background:var(--taste-accent);border-color:var(--taste-accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.6L12 5.4' fill='none' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E")}
+    .c input:focus-visible{outline:2px solid var(--taste-accent);outline-offset:2px}
+  </style>
+  <div class="f"><label for="b">Budget range</label><input id="b" class="num fc" value="40 000 – 60 000 SEK"><div class="help">An estimate is fine. Moni confirms the price.</div></div>
+  <div class="f"><label for="r">Role on this project</label><div class="sel"><select id="r"><option>Photographer</option><option>Stylist</option><option>Retoucher</option></select><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#161616" stroke-width="1.4"><path d="M4 6l4 4 4-4"/></svg></div></div>
+  <div class="f"><label for="n">Note to the agent</label><input id="n" placeholder="Anything we should know?"></div>
+  <div class="checks"><label class="c"><input type="checkbox" checked> Visible to client</label><label class="c"><input type="checkbox"> Internal note</label></div>
+</template>
+
+<!-- ───────── Table ───────── -->
+<template id="table" data-name="Table · toolbar, rows at rest, hover and selected" data-w="720">
+  <style>
+    :host{display:block;background:var(--taste-field);padding:24px;font-family:var(--taste-sans);color:var(--taste-ink)}
+    .card{background:#fff}
+    .bar{display:flex;height:48px}
+    .search{flex:1;display:flex;align-items:center;gap:12px;padding:0 16px;background:#fff;border-bottom:1px solid #8D8D8D;font-size:14px;color:#8D8D8D}
+    .add{all:unset;cursor:pointer;width:150px;padding:0 16px;display:flex;justify-content:space-between;align-items:center;background:var(--taste-accent);color:#fff;font:500 14px var(--taste-sans);transition:background 110ms var(--taste-ease)}
+    .add:hover{background:#2F2DB8}.add:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    th{background:#E0E0E0;text-align:left;font-weight:600;font-size:13px;height:40px;padding:0 12px}
+    td{height:52px;padding:0 12px;border-bottom:1px solid var(--taste-line);transition:background 110ms var(--taste-ease)}
+    tr:hover td{background:#E8E8E8}
+    tr.sel td{background:#EEF0FF}
+    td small{display:block;font-size:12px;color:var(--taste-ink-soft)}
+    .m{font:500 13px var(--taste-mono);white-space:nowrap}
+    .cb{width:16px;height:16px;border:1px solid var(--taste-ink);box-sizing:border-box;display:block}
+    .sel .cb{background:var(--taste-accent);border-color:var(--taste-accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.6L12 5.4' fill='none' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E")}
+    .st{font:500 12px/16px var(--taste-sans);padding:3px 10px;border-radius:999px;background:#E0E0E0}
+    .a{background:#E5FE88}.n{background:#FEC2FF}
+    .foot{display:flex;justify-content:space-between;height:40px;align-items:center;padding:0 16px;font:12px var(--taste-mono);color:var(--taste-ink-soft);border-top:1px solid var(--taste-line)}
+  </style>
+  <div class="card">
+    <div class="bar"><div class="search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#161616" stroke-width="1.4"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>Search items</div><button class="add" type="button">Assign <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3v10M3 8h10"/></svg></button></div>
+    <table>
+      <tr><th style="width:16px"><i class="cb"></i></th><th>Item</th><th>Who</th><th>Due</th><th>Status</th></tr>
+      <tr class="sel"><td><i class="cb"></i></td><td>Quote to approve<small>Konsult · rev 2</small></td><td>Stina F.</td><td class="m">Today</td><td><span class="st a">Waiting</span></td></tr>
+      <tr><td><i class="cb"></i></td><td>Outreach draft<small>Spring lookbook pitch</small></td><td>Agent</td><td class="m">Dec 11</td><td><span class="st">Review</span></td></tr>
+      <tr><td><i class="cb"></i></td><td>Booking to confirm<small>Produktkatalog foto</small></td><td>Elin K.</td><td class="m">Dec 14</td><td><span class="st">Pending</span></td></tr>
+      <tr><td><i class="cb"></i></td><td>Delivery to publish<small>Företag B · 3 links</small></td><td>Moni</td><td class="m">Dec 15</td><td><span class="st n">Ready</span></td></tr>
+    </table>
+    <div class="foot"><span>Items per page: 5</span><span>1–4 of 4 items</span></div>
+  </div>
+</template>
+
+<!-- ───────── Application ───────── -->
+<template id="application" data-name="Application · send quote dialog" data-w="600">
+  <style>
+    :host{display:block;background:rgba(22,22,22,.5);padding:40px;font-family:var(--taste-sans);color:var(--taste-ink)}
+    .dlg{background:var(--taste-field);border-top:3px solid var(--taste-accent)}
+    .hd{padding:16px 16px 0 16px;display:flex;justify-content:space-between;align-items:start}
+    .eb{font-size:12px;color:var(--taste-ink-soft)}
+    h3{margin:4px 0 0;font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em}
+    .x{all:unset;cursor:pointer;width:48px;height:48px;display:grid;place-items:center;margin:-16px -16px 0 0}
+    .x:hover{background:#E8E8E8}.x:focus-visible{outline:2px solid var(--taste-accent);outline-offset:-2px}
+    .bd{padding:16px 16px 24px;font-size:14px;line-height:20px}
+    .bd p{margin:0 0 16px;max-width:44ch}
+    dl{display:grid;grid-template-columns:1fr auto;margin:0;background:#fff}
+    dt,dd{padding:10px 16px;border-bottom:1px solid var(--taste-line);margin:0}
+    dt{color:var(--taste-ink-soft)} dd{font:500 13px/20px var(--taste-mono);text-align:right}
+    dt.tot,dd.tot{border-bottom:0;color:var(--taste-ink);font-weight:600}
+    .note{margin-top:16px;display:flex;gap:10px;align-items:center;font-size:13px;background:#fff;border-left:3px solid var(--taste-attention);padding:10px 12px}
+    .ft{display:grid;grid-template-columns:1fr 1fr}
+    .ft button{all:unset;cursor:pointer;height:64px;padding:0 16px 16px;display:flex;align-items:flex-end;font:500 14px var(--taste-sans);transition:background 110ms var(--taste-ease)}
+    .ft .c{background:#393939;color:#fff}.ft .c:hover{background:#4C4C4C}
+    .ft .s{background:var(--taste-accent);color:#fff;justify-content:space-between}.ft .s:hover{background:#2F2DB8}
+    .ft button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+  </style>
+  <div class="dlg" role="dialog" aria-label="Send quote">
+    <div class="hd"><div><div class="eb">Quote · rev 2 · approved</div><h3>Send quote to Företag A?</h3></div><button class="x" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#161616" stroke-width="1.4"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+    <div class="bd">
+      <p>The client gets a PDF and a link to accept. Internal cost and margin stay hidden.</p>
+      <dl><dt>Subtotal</dt><dd>48 000 SEK</dd><dt>VAT 25%</dt><dd>12 000 SEK</dd><dt class="tot">Total</dt><dd class="tot">60 000 SEK</dd></dl>
+      <div class="note">Valid until <b style="font:500 13px var(--taste-mono)">2026-08-26</b></div>
+    </div>
+    <div class="ft"><button class="c" type="button">Cancel</button><button class="s" type="button">Send quote <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button></div>
+  </div>
+</template>
+
+</body>
+</html>

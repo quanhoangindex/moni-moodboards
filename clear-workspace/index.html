@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · Clear Workspace</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Space+Mono&family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap">
+<style>
+:root{
+  --taste-ground:#FFFFFF;
+  --taste-panel:#F7F7F8;
+  --taste-ink:#1C1D1F;
+  --taste-ink-soft:#5C5E63;
+  --taste-ink-faint:#8A8C91;
+  --taste-line:#EBEBED;
+  --taste-control-line:#DCDDE0;
+  --taste-accent:#413FDE;
+  --taste-accent-tint:#EEEEFF;
+  --taste-lime:#E5FE88;
+  --taste-pink:#FEC2FF;
+  --taste-head:'Inter Tight',ui-sans-serif,system-ui,sans-serif;
+  --taste-sans:'Inter',ui-sans-serif,system-ui,sans-serif;
+  --taste-radius:8px;
+  --taste-shadow:0 1px 2px rgba(0,0,0,.04);
+  --taste-ease:cubic-bezier(.25,.1,.25,1);
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+
+<script type="text/plain" id="taste-rules">
+Taste · Clear Workspace (Moni direction 03)
+Source: Moodboard 3 in the Moni Portal Figma file, read from its layers (exact values), pieces at 1.3× the board's scale (board 10px = UI 13px)
+
+Feels:  calm and data-led; white surfaces, hairline borders, two-tone headings; blue and near-black act, lime and pink only report status
+Rules:  - Hairlines 1px #EBEBED on cards, #DCDDE0 on controls; the only shadow is 0 1px 2px rgba(0,0,0,.04); radius 6 / 8 / 12
+        - Headings Inter Tight 600 at -0.02em, two-tone: lead words #8A8C91, the rest #1C1D1F; body Inter 14/20 at -0.01em
+        - Controls 32px tall in Inter 500 13px; primary #413FDE, secondary white with 1px #DCDDE0, tertiary #1C1D1F
+        - Status pills 20px tall, radius 6, tint + dark ink: lime #F4FFD6 / #435500, pink #FFF0FF / #7A2D7A, blue #EEEEFF / #413FDE
+        - Icons are 1.5px line at 16px in #5C5E63; selected rows #F5F5FF; focus is 1px #413FDE plus a 3px rgba(65,63,222,.18) ring
+        - Bulk actions float in a #1C1D1F bar, radius 10, shadow 0 6px 16px rgba(0,0,0,.18), centred over the table's foot
+Swaps:  none (Inter Tight and Inter: OFL). Headings tried in Switzer on Dec 6, back to Inter Tight on Quan's call, Dec 7
+Avoid:  grey cards on a grey ground, shadows above 4% outside the floating bar, lime as a button fill, weights above 600
+Layout · Moodboard 3 rebuilds the Figma board as live frames; reference screenshots are swapped for original Moni frames
+</script>
+
+<template id="board" data-name="Layout · Moodboard 3, live frames (1920×1080, Figma scale)" data-w="1920" data-h="1080">
+  <style>
+    :host{display:block;width:1920px;height:1080px;background:#F2F2F2;font-family:var(--taste-sans);color:var(--taste-ink);position:relative;overflow:hidden;letter-spacing:-.01em}
+    *{box-sizing:border-box}
+    .hd{font-family:var(--taste-head);font-weight:600;letter-spacing:-.02em}
+    .content{position:absolute;left:0;top:0;width:640px;height:1080px;padding:118px 56px 0 96px}
+    .eb{font:500 13px/16px var(--taste-sans);letter-spacing:.12em;color:#6B6862}
+    h1{margin:26px 0 0;font:700 84px/80px var(--taste-head);letter-spacing:-.045em}
+    .lab{margin-top:64px;font:500 13px var(--taste-sans);letter-spacing:.12em;color:#6B6862}
+    .concept{margin-top:26px;font-size:20px;line-height:28px;max-width:520px;letter-spacing:-.01em}
+    .kw{display:grid;grid-template-columns:195px 158px 1fr;row-gap:22px;margin-top:30px;font:400 30px var(--taste-head);letter-spacing:-.02em}
+    .ty{display:grid;grid-template-columns:225px 1fr;margin-top:30px;font:400 30px/36px var(--taste-head);letter-spacing:-.02em}
+    .ty b{font-weight:600}
+    .grid{position:absolute;left:640px;top:0;width:1280px;height:1080px}
+    .t{position:absolute;overflow:hidden;border-radius:20px}
+    .pause{all:unset;position:absolute;right:28px;top:6px;z-index:9;font:500 11px var(--taste-sans);color:#5C5E63;cursor:pointer;padding:4px 8px;border-radius:6px}
+    .pause:hover,.pause:focus-visible{background:#E6E6E8}
+    :host(.paused) *{animation-play-state:paused!important}
+    .pill{font:500 11px/15px var(--taste-sans);border-radius:6px;padding:2px 7px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+    .lime{background:#E5FE88;color:#2F3B00}.lt{background:#F4FFD6;color:#435500}.bl{background:#EEEEFF;color:#413FDE}.pk{background:#FFF0FF;color:#7A2D7A}.gr{background:#F7F7F8;color:#5C5E63}
+    .ico{fill:none;stroke:#5C5E63;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    .btn{height:32px;padding:0 12px;border-radius:8px;font:500 12.5px var(--taste-sans);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:background 150ms var(--taste-ease),box-shadow 150ms var(--taste-ease)}
+    .btn.p{background:#413FDE;color:#fff}.btn.s{background:#fff;box-shadow:inset 0 0 0 1px #DCDDE0,0 1px 2px rgba(0,0,0,.04)}.btn.k{background:#1C1D1F;color:#fff}
+    .btn.p.hv{background:#3735C9}
+
+    /* F01 phone */
+    .f01{left:32px;top:32px;width:395px;height:508px;background:#F7F7F8 radial-gradient(#DCDDE0 1px,transparent 1.2px) 0 0/12px 12px}
+    .f01 .chip{position:absolute;left:14px;top:14px;background:#fff;border:1px solid #EBEBED;border-radius:6px;padding:3px 7px;font-size:9.5px;color:#5C5E63}
+    .phone{position:absolute;left:158px;top:84px;width:375px;height:800px;zoom:.57;background:#141414;border-radius:58px;padding:11px;box-shadow:0 18px 36px rgba(20,20,40,.25)}
+    .scr{width:100%;height:100%;border-radius:48px;overflow:hidden;background:#fff;position:relative;padding:0 20px}
+    .sb{display:flex;justify-content:space-between;padding:16px 10px 0;font:600 14px var(--taste-sans);height:46px}
+    .ph{display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:600;font-size:15px}
+    .ph .m{width:28px;height:28px;border-radius:7px;background:#1C1D1F;color:#fff;display:grid;place-items:center;font-size:13px}
+    .ph svg{margin-left:auto}.ph svg+svg{margin-left:12px}
+    .gm{margin-top:20px;font:600 25px/29px var(--taste-head);letter-spacing:-.03em}.gm span{color:#8A8C91}
+    .fl{display:flex;gap:6px;margin-top:12px}
+    .fl span{font-size:11.5px;padding:5px 10px;border-radius:999px;border:1px solid #DCDDE0;transition:background 200ms,color 200ms,border-color 200ms}
+    .fl span.on{background:#1C1D1F;color:#fff;border-color:#1C1D1F}
+    .rc{margin-top:14px;border:1px solid #EBEBED;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:box-shadow 300ms,border-color 300ms}
+    .rc.hv{border-color:#C9C8F6;box-shadow:0 0 0 3px rgba(65,63,222,.12)}
+    .rc .r1{display:flex;align-items:center;gap:8px;padding:12px 14px 4px;font-size:13px;font-weight:500}
+    .rc .r1 i{width:26px;height:26px;border-radius:7px;background:#F7F7F8;border:1px solid #EBEBED;display:grid;place-items:center}
+    .rc .r1 .pill{margin-left:auto}
+    .rc h3{margin:6px 14px 10px;font:600 18px var(--taste-head);letter-spacing:-.02em}
+    .rc dl{margin:0;padding:10px 14px;border-top:1px solid #EBEBED;display:grid;grid-template-columns:96px 1fr;row-gap:6px;font-size:12px}
+    .rc dt{color:#5C5E63;display:flex;gap:6px;align-items:center}.rc dd{margin:0;display:flex;gap:6px;align-items:center}
+    .rc dd i{width:16px;height:16px;border-radius:4px;background:#413FDE;color:#fff;font:600 7px var(--taste-sans);display:grid;place-items:center;font-style:normal}
+    .rc .ac{display:flex;gap:8px;align-items:center;padding:6px 14px 14px}.rc .ac span:last-child{margin-left:auto;font-size:12px;color:#5C5E63}
+    .td{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;font:600 16px var(--taste-head)}.td small{font:400 11px var(--taste-sans);color:#8A8C91}
+    .tl{position:relative;margin-top:8px;padding-left:22px}
+    .tl::before{content:"";position:absolute;left:6px;top:14px;bottom:14px;width:1px;background:#DCDDE0}
+    .ti{position:relative;display:flex;align-items:center;gap:12px;border:1px solid #EBEBED;border-radius:10px;padding:9px 10px;margin-bottom:8px;font-size:12px;transition:border-color 300ms,box-shadow 300ms}
+    .ti::before{content:"";position:absolute;left:-20px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#fff;border:1px solid #C5C7CC;transition:background 300ms,border-color 300ms,box-shadow 300ms}
+    .ti.now{border-color:#B9D64F;box-shadow:0 0 0 3px #F4FFD6}.ti.now::before{background:#B9D64F;border-color:#B9D64F;box-shadow:0 0 0 4px rgba(185,214,79,.25)}
+    .ti small{font-size:11px;color:#8A8C91;width:36px}.ti b{font-weight:500}.ti .pill{margin-left:auto;font-size:10px}
+    .tb{position:absolute;left:0;right:0;bottom:0;height:80px;border-top:1px solid #EBEBED;background:#fff;display:grid;grid-template-columns:repeat(4,1fr);padding:0 8px}
+    .tb div{display:grid;justify-items:center;align-content:start;padding-top:10px;gap:3px;font-size:9.5px;color:#8A8C91;position:relative;transition:color 200ms}
+    .tb div i{width:44px;height:26px;border-radius:8px;display:grid;place-items:center;transition:background 200ms}
+    .tb div.on{color:#413FDE}.tb div.on i{background:#EEEEFF}.tb div.on svg{stroke:#413FDE}
+    .tb svg{fill:none;stroke:#8A8C91;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke 200ms}
+
+    /* F05 components */
+    .f05{left:443px;top:32px;width:436px;height:500px;background:#F7F7F8;padding:22px 18px}
+    .f05 h4{margin:0 0 16px;font:600 17px var(--taste-head);letter-spacing:-.02em}.f05 h4 span{color:#8A8C91}
+    .lbl{font-size:10px;color:#5C5E63;margin:14px 0 5px}
+    .in{height:34px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:12px;box-shadow:inset 0 0 0 1px #DCDDE0;transition:box-shadow 200ms}
+    .in.fc{box-shadow:inset 0 0 0 1px #413FDE,0 0 0 3px rgba(65,63,222,.18)}
+    .chips{display:flex;gap:6px;margin-top:12px}
+    .chips .c{font-size:10.5px;padding:4px 8px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 1px #EBEBED}
+    .two{display:grid;grid-template-columns:1fr 128px;gap:10px;margin-top:12px}
+    .card{background:#fff;border:1px solid #EBEBED;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+    .att .h{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid #EBEBED}
+    .att .h i{width:24px;height:24px;border-radius:6px;background:#F7F7F8;border:1px solid #EBEBED;display:grid;place-items:center}
+    .att .h b{font:600 12.5px var(--taste-head);display:block}.att .h small{font-size:9.5px;color:#8A8C91}
+    .att dl{margin:0;padding:6px 12px;display:grid;grid-template-columns:76px 1fr;font-size:10.5px}
+    .att dt,.att dd{margin:0;height:24px;display:flex;align-items:center;gap:6px}.att dt{color:#5C5E63}
+    .att dd i{width:14px;height:14px;border-radius:4px;font:600 6px var(--taste-sans);display:grid;place-items:center;font-style:normal}
+    .side{display:grid;gap:10px;align-content:start}
+    .tg{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:500}
+    .tg i{width:28px;height:16px;border-radius:999px;background:#DCDDE0;position:relative;transition:background 200ms}
+    .tg i::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform 200ms var(--taste-ease)}
+    .tg i.on{background:#413FDE}.tg i.on::after{transform:translateX(12px)}
+    .avs{display:flex;align-items:center}.avs i{width:20px;height:20px;border-radius:50%;border:2px solid #F7F7F8;margin-left:-5px;font:600 7px var(--taste-sans);display:grid;place-items:center;font-style:normal}.avs i:first-child{margin-left:0}.avs small{font-size:9px;color:#8A8C91;margin-left:5px}
+    .ms{padding:10px}.ms small{font-size:9.5px;color:#8A8C91}.ms b{display:block;font:600 22px var(--taste-head);margin:2px 0 6px}
+    .bar{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}.bar i{height:5px;border-radius:3px;background:#EBEBED;transition:background 300ms}.bar i.on{background:#413FDE}
+    .cmd{margin-top:12px;height:36px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px #EBEBED,0 1px 2px rgba(0,0,0,.04);display:flex;align-items:center;gap:8px;padding:0 12px;font-size:11px;color:#8A8C91}
+    .cmd .cur{width:1px;height:14px;background:#413FDE;animation:blink 1s steps(2) infinite}
+    @keyframes blink{50%{opacity:0}}
+    .cmd .k{margin-left:auto;font-size:9px;color:#5C5E63;background:#F7F7F8;border:1px solid #EBEBED;border-radius:4px;padding:1px 5px}
+    .spec{position:absolute;left:18px;bottom:16px;font-size:9px;color:#8A8C91}
+
+    /* F11 desktop (original, replaces the Attio reference) */
+    .f11{left:895px;top:32px;width:353px;height:500px;background:linear-gradient(180deg,#fff 55%,#EEEEFF)}
+    .dk{position:absolute;left:18px;top:40px;width:640px;height:780px;zoom:.5;background:#fff;border:1px solid #EBEBED;border-radius:14px;box-shadow:0 18px 36px rgba(20,20,40,.12);overflow:hidden;display:grid;grid-template-columns:170px 1fr;grid-template-rows:36px 1fr}
+    .dk .bar0{grid-column:1/3;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid #EBEBED;background:#F7F7F8}
+    .dk .bar0 i{width:9px;height:9px;border-radius:50%;background:#DCDDE0}
+    .dk .bar0 span{margin:0 auto;font-size:11px;color:#8A8C91}
+    .dk nav{background:#F7F7F8;border-right:1px solid #EBEBED;padding:12px 8px;font-size:12.5px}
+    .dk nav .w{display:flex;gap:7px;align-items:center;font-weight:600;padding:4px 6px 12px}.dk nav .w i{width:20px;height:20px;border-radius:5px;background:#1C1D1F;color:#fff;font:600 10px var(--taste-sans);display:grid;place-items:center;font-style:normal}
+    .dk nav a{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;color:#5C5E63;transition:background 200ms,color 200ms}
+    .dk nav a.on{background:#fff;color:#1C1D1F;box-shadow:inset 0 0 0 1px #EBEBED,0 1px 2px rgba(0,0,0,.04)}
+    .dk nav small{display:block;margin:12px 8px 4px;font-size:10.5px;color:#8A8C91}
+    .dk main{padding:22px 24px}
+    .dk h5{margin:0;font:600 24px/30px var(--taste-head);letter-spacing:-.03em}.dk h5 span{color:#8A8C91}
+    .dk .st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+    .dk .st div{border:1px solid #EBEBED;border-radius:10px;padding:10px 12px}.dk .st small{font-size:11px;color:#8A8C91}.dk .st b{display:block;font:600 22px var(--taste-head);margin-top:2px}
+    .dk .lr{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #EBEBED;font-size:12.5px;transition:background 300ms}
+    .dk .lr.new{background:#F5F5FF}
+    .dk .lr i{width:18px;height:18px;border-radius:5px;font:600 7px var(--taste-sans);color:#fff;display:grid;place-items:center;font-style:normal}
+    .dk .lr .pill{margin-left:auto;font-size:10.5px}
+    .cap2{position:absolute;left:14px;bottom:14px;background:#fff;border:1px solid #EBEBED;border-radius:6px;padding:3px 7px;font-size:9.5px;color:#5C5E63}
+
+    /* swatches */
+    .sw{left:32px;width:395px;height:111px;border-radius:16px;padding:14px 16px;transition:transform 200ms var(--taste-ease)}
+    .sw:hover{transform:translateY(-2px)}
+    .sw b{display:block;font:600 13px var(--taste-head)}.sw small{font-size:9px;opacity:.8}.sw .hx{position:absolute;right:16px;bottom:14px;font-size:9.5px}
+    /* F06 type */
+    .f06{left:443px;top:548px;width:292px;height:156px;background:#413FDE;color:#fff}
+    .f06 .aa{position:absolute;left:16px;top:8px;font:600 72px var(--taste-head);letter-spacing:-.05em}
+    .f06 .tt{position:absolute;left:150px;top:22px;font:600 15px/17px var(--taste-head);letter-spacing:-.02em;height:34px;overflow:hidden}
+    .f06 .tt div{transition:transform 500ms var(--taste-ease)}.f06 .tt p{margin:0;height:34px}.f06 .tt span{color:#B7B6FA}
+    .f06 .sub{position:absolute;left:150px;top:60px;font-size:9px;color:#D3D2FC}
+    .f06 hr{position:absolute;left:14px;right:14px;top:114px;margin:0;border:0;border-top:1px solid rgba(255,255,255,.3)}
+    .f06 .ft{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;font-size:9px}
+    /* F07 workflow */
+    .f07{left:443px;top:720px;width:292px;height:328px;background:#F7F7F8;padding:28px 20px 0}
+    .nd{position:relative;background:#fff;border:1px solid #EBEBED;border-radius:9px;padding:8px 10px;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:border-color 300ms,box-shadow 300ms}
+    .nd .top{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:600}
+    .nd .k{margin-left:auto;font-size:8.5px;font-weight:500;color:#5C5E63;border:1px solid #EBEBED;border-radius:5px;padding:1px 5px}
+    .nd small{display:block;font-size:8.5px;color:#8A8C91;margin:3px 0 0 20px}
+    .nd .s{position:absolute;right:0;top:-19px;font:500 8.5px/13px var(--taste-sans);border-radius:5px;padding:1px 6px;transition:background 300ms,color 300ms}
+    .nd.run{border-color:#B9D64F;box-shadow:0 0 0 3px #F4FFD6}
+    .lk{height:34px;width:1px;margin-left:50%;background:#DCDDE0;position:relative;overflow:visible}
+    .lk u{position:absolute;left:0;top:0;width:1px;background:#B9D64F;transition:height 600ms var(--taste-ease)}
+    .lk::after{content:"";position:absolute;left:-3.5px;bottom:-4px;width:8px;height:8px;border-radius:50%;background:#fff;border:1px solid #C5C7CC;box-sizing:border-box}
+    /* F16 records */
+    .f16{left:751px;top:548px;width:497px;height:500px;background:#fff;border:1px solid #EBEBED}
+    .rh{display:flex;align-items:center;gap:8px;padding:16px 16px 10px}
+    .rh h4{margin:0;font:600 17px var(--taste-head);letter-spacing:-.02em}
+    .rh .n{font-size:10px;color:#8A8C91;background:#F7F7F8;border-radius:5px;padding:1px 6px}
+    .rh .btn{margin-left:auto;height:28px;font-size:11px}
+    .rt{display:flex;gap:4px;padding:0 16px 10px;align-items:center}
+    .rt span{font-size:10.5px;color:#5C5E63;padding:4px 8px;border-radius:6px;transition:background 200ms,color 200ms}.rt span.on{background:#F7F7F8;color:#1C1D1F;font-weight:500}
+    .rt svg{margin-left:auto}
+    .tbl{width:100%;border-collapse:collapse;font-size:10.5px}
+    .tbl th{font-weight:500;color:#5C5E63;text-align:left;height:30px;padding:0 8px;border-top:1px solid #EBEBED;border-bottom:1px solid #EBEBED;white-space:nowrap}
+    .tbl th svg{vertical-align:-2px;margin-right:4px}
+    .tbl td{height:44px;padding:0 8px;border-bottom:1px solid #EBEBED;white-space:nowrap;transition:background 250ms}
+    .tbl tr.sel td{background:#F5F5FF}
+    .tbl td b{display:block;font-weight:500}.tbl td small{font-size:9px;color:#8A8C91}
+    .cb{display:inline-block;width:12px;height:12px;border-radius:3.5px;border:1px solid #DCDDE0;vertical-align:middle;transition:background 200ms,border-color 200ms}
+    .sel .cb{background:#413FDE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.3 2.3L10.5 4.8' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");border-color:#413FDE}
+    .co{display:inline-flex;align-items:center;gap:6px}.co i{width:15px;height:15px;border-radius:4px;font:600 6px var(--taste-sans);color:#fff;display:grid;place-items:center;font-style:normal}
+    .ow{display:inline-flex;align-items:center;gap:6px}.ow i{width:15px;height:15px;border-radius:50%;font:600 6px var(--taste-sans);display:grid;place-items:center;font-style:normal}
+    .rf{position:absolute;left:16px;bottom:56px;font-size:9.5px;color:#8A8C91}
+    .bulk{position:absolute;left:50%;bottom:16px;transform:translate(-50%,64px);display:flex;align-items:center;gap:6px;background:#1C1D1F;border-radius:10px;padding:5px 5px 5px 12px;box-shadow:0 6px 16px rgba(0,0,0,.18);color:#fff;font-size:10.5px;font-weight:500;transition:transform 360ms var(--taste-ease)}
+    .bulk.up{transform:translate(-50%,0)}
+    .bulk span{margin-right:12px}.bulk u{text-decoration:none;height:24px;padding:0 10px;border-radius:6px;display:inline-flex;align-items:center}
+    @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+    /* Real device: iPhone 16 frame from Figma (111:4865), screen 353×761 at 12,12, r52. Phone drops below the tile edge and is clipped, like 56:2354 */
+    .phone{position:absolute;left:158px;top:212px;width:377px;height:785px;zoom:.57;background:none;border-radius:0;padding:0;box-shadow:none;filter:drop-shadow(0 18px 30px rgba(20,20,40,.25))}
+    .phone::after{content:"";position:absolute;left:-3px;top:0;width:383px;height:785px;background:url(iphone16.png) 0 0/383px 785px no-repeat;pointer-events:none;z-index:20}
+    .phone>.scr{position:absolute;left:12px;top:12px;width:375px;height:809px;transform:scale(.94134);transform-origin:0 0;border-radius:55px}
+  </style>
+  <button class="pause" type="button" aria-pressed="false">Pause motion</button>
+
+  <div class="content">
+    <div class="eb">DIRECTION 03</div>
+    <h1>Clear<br>Workspace</h1>
+    <div class="lab">CONCEPT</div>
+    <p class="concept">A modern, record-based workspace in the spirit of Attio: white surfaces, hairline borders, 8–14px corners and two-tone headings. Moni blue #413FDE and near-black carry actions, focus and progress. Lime and pink are kept for status pills and tags.</p>
+    <div class="lab">KEYWORDS</div>
+    <div class="kw"><span>Modern</span><span>Clear</span><span>Data-led</span><span>Friendly</span></div>
+    <div class="lab">TYPOGRAPHY</div>
+    <div class="ty"><span><b>Inter Tight</b><br>(Headings)</span><span style="font-family:var(--taste-sans);letter-spacing:-.03em">Inter<br>(Interface)</span></div>
+  </div>
+
+  <div class="grid">
+    <!-- F01 phone -->
+    <div class="t f01"><span class="chip">Icons · Lucide</span>
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="ph"><span class="m">M</span>Moni ⌄<svg width="18" height="18" viewBox="0 0 24 24" class="ico"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><svg width="18" height="18" viewBox="0 0 24 24" class="ico"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div>
+        <div class="gm"><span>Good morning, Elin.</span><br>1 thing is waiting.</div>
+        <div class="fl" id="pfl"><span>All 4</span><span class="on">To respond 1</span><span>Upcoming 3</span></div>
+        <div class="rc" id="prc"><div class="r1"><i><svg width="14" height="14" viewBox="0 0 24 24" class="ico"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg></i>New assignment<span class="pill gr">Photo</span></div>
+          <h3>Produktkatalog foto</h3>
+          <dl><dt>Client</dt><dd><i>FA</i>Företag A</dd><dt>Dates</dt><dd>12–14 Jan</dd><dt>Your fee</dt><dd>16 800 SEK</dd></dl>
+          <div class="ac"><span class="btn p" id="pacc">Accept</span><span class="btn s">Decline</span><span>Ask Moni</span></div></div>
+        <div class="td">Today <small>Thu 10 Dec</small></div>
+        <div class="tl" id="ptl"><div class="ti"><small>09:00</small><b>Shoot prep call</b><span class="pill lt">Done</span></div><div class="ti now"><small>11:30</small><b>Upload selects</b><span class="pill lime">Due today</span></div><div class="ti"><small>15:00</small><b>Client feedback</b><span class="pill pk">New</span></div></div>
+        <div class="tb" id="ptb">
+          <div class="on"><i><svg width="18" height="18" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg></i>Waiting</div>
+          <div><i><svg width="18" height="18" viewBox="0 0 24 24"><path d="M3 17l2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg></i>Tasks</div>
+          <div><i><svg width="18" height="18" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></i>Calendar</div>
+          <div><i><svg width="18" height="18" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></i>Payouts</div>
+        </div>
+      </div></div></div>
+
+    <!-- F05 components -->
+    <div class="t f05"><h4><span>Components</span> built for scanning.</h4>
+      <div style="display:flex;gap:8px"><span class="btn p" id="cacc">Accept assignment</span><span class="btn s">Not this time</span><span class="btn k">Ask Moni</span></div>
+      <div class="lbl">Budget range</div><div class="in fc" id="cin">40 000 – 60 000 SEK<svg width="12" height="12" viewBox="0 0 24 24" class="ico"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="chips"><span class="c">Photo</span><span class="pill lime">Waiting on you</span><span class="pill bl"><i style="width:5px;height:5px;border-radius:50%;background:#413FDE"></i>In review</span><span class="pill pk"><i style="width:5px;height:5px;border-radius:50%;background:#7A2D7A"></i>New</span><span class="pill lt"><i style="width:5px;height:5px;border-radius:50%;background:#7C9A1F"></i>Done</span></div>
+      <div class="two">
+        <div class="card att"><div class="h"><i><svg width="12" height="12" viewBox="0 0 24 24" class="ico"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></i><div><b>Spring lookbook</b><small>Project · 3 of 4 done</small></div></div>
+          <dl><dt>Company</dt><dd><i style="background:#413FDE;color:#fff">FA</i>Företag A</dd><dt>Owner</dt><dd><i style="background:#FEC2FF;color:#7A2D7A;border-radius:50%">SF</i>Stina F.</dd><dt>Deadline</dt><dd>Jan 12, 2027</dd><dt>Stage</dt><dd><span class="pill lime" style="font-size:9.5px">Shooting</span></dd></dl></div>
+        <div class="side"><div class="tg"><i class="on" id="ctg"></i>Visible to client</div>
+          <div class="avs"><i style="background:#FEC2FF;color:#7A2D7A">EL</i><i style="background:#E5FE88;color:#2F3B00">SF</i><i style="background:#EEEEFF;color:#413FDE">RK</i><small>+3</small></div>
+          <div class="card ms"><small>Milestones</small><b id="msn">3 / 4</b><div class="bar" id="msb"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div></div>
+      </div>
+      <div class="cmd"><svg width="13" height="13" viewBox="0 0 24 24" class="ico"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span id="cq">Search records, people, projects…</span><span class="cur"></span><span class="k">⌘K</span></div>
+      <div class="spec">Radius 6 · 10 · 14 · 20 &nbsp; Border 1px #EBEBED &nbsp; Shadow 0 1 2 / 4%</div>
+    </div>
+
+    <!-- F11 desktop -->
+    <div class="t f11"><div class="dk">
+      <div class="bar0"><i></i><i></i><i></i><span>app.moni.se</span></div>
+      <nav id="dnav"><div class="w"><i>M</i>Moni Studio</div>
+        <a class="on">Waiting for you</a><a>Calendar</a><small>Work</small><a>Quotes</a><a>Projects</a><a>Outreach</a><small>Records</small><a>Talents</a><a>Companies</a><a>Prices</a></nav>
+      <main><h5><span>Welcome back,</span> Elin.</h5>
+        <div class="st"><div><small>Waiting</small><b id="dw">5</b></div><div><small>Due today</small><b>1</b></div><div><small>Pipeline</small><b>482k</b></div></div>
+        <div id="dlist" style="margin-top:16px">
+          <div class="lr"><i style="background:#2D2C8F">KG</i>Quote to approve<span class="pill lime">Waiting on you</span></div>
+          <div class="lr"><i style="background:#7A2D7A">SL</i>Outreach draft<span class="pill bl">In review</span></div>
+          <div class="lr"><i style="background:#435500">KA</i>Booking to confirm<span class="pill gr">Pending</span></div>
+          <div class="lr"><i style="background:#413FDE">FB</i>Delivery to publish<span class="pill lt">Ready</span></div>
+          <div class="lr"><i style="background:#1C1D1F">TL</i>Profile to link<span class="pill pk">Blocked</span></div>
+        </div></main></div><span class="cap2">Moni · desktop</span></div>
+
+    <!-- swatches -->
+    <div class="t sw" style="top:556px;background:#413FDE;color:#fff"><b>Blue</b><small>Primary · actions, active states, focus</small><span class="hx">#413FDE</span></div>
+    <div class="t sw" style="top:683px;background:#1C1D1F;color:#fff"><b>Ink</b><small>Text, dark buttons</small><span class="hx">#1C1D1F</span></div>
+    <div class="t sw" style="top:810px;background:#F7F7F8;box-shadow:inset 0 0 0 1px #EBEBED"><b>Neutral</b><small>Panels #F7F7F8 · borders #EBEBED</small><span class="hx">#F7F7F8</span></div>
+    <div class="t sw" style="top:937px;background:#fff;box-shadow:inset 0 0 0 1px #EBEBED"><b>Status</b><small>Lime and pink · pills and tags only</small><span style="position:absolute;left:16px;bottom:14px;display:flex;gap:8px"><span class="pill lime">#E5FE88</span><span class="pill" style="background:#FEC2FF;color:#4A1A4B">#FEC2FF</span></span></div>
+
+    <!-- F06 type -->
+    <div class="t f06"><div class="aa">Aa</div><div class="tt"><div id="tt"><p><span>Waiting</span><br>for you.</p><p><span>Booked</span><br>for Jan 12.</p><p><span>Delivered</span><br>to Företag A.</p></div></div><div class="sub">Two-tone headings</div><hr><div class="ft"><span>Inter Tight · 600</span><span>Inter · 400 / 500</span></div></div>
+
+    <!-- F07 workflow -->
+    <div class="t f07" id="wf">
+      <div class="nd"><span class="s pill lt">Completed</span><div class="top"><svg width="13" height="13" viewBox="0 0 24 24" class="ico"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Quote sent<span class="k">Client</span></div><small>Sent to Företag A on Dec 8</small></div>
+      <div class="lk"><u style="height:100%"></u></div>
+      <div class="nd"><span class="s pill">Running</span><div class="top"><svg width="13" height="13" viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Waiting 2 days<span class="k">Auto-extend</span></div><small>Deadline moves if client is late</small></div>
+      <div class="lk"><u style="height:0"></u></div>
+      <div class="nd"><span class="s pill">Next</span><div class="top"><svg width="13" height="13" viewBox="0 0 24 24" class="ico"><path d="M20 6L9 17l-5-5"/></svg>Client approves<span class="k">Quote</span></div><small>Starts the booking</small></div>
+    </div>
+
+    <!-- F16 records -->
+    <div class="t f16"><div class="rh"><svg width="16" height="16" viewBox="0 0 24 24" class="ico"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg><h4>Waiting for you</h4><span class="n">5</span><span class="btn p">+ New</span></div>
+      <div class="rt" id="rt"><span class="on">All</span><span>To approve</span><span>Bookings</span><span>Deliveries</span><svg width="14" height="14" viewBox="0 0 24 24" class="ico"><path d="M4 6h16M7 12h10M10 18h4"/></svg></div>
+      <table class="tbl" id="tbl"><tr><th style="width:12px"><span class="cb"></span></th><th><svg width="11" height="11" viewBox="0 0 24 24" class="ico"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>Item</th><th><svg width="11" height="11" viewBox="0 0 24 24" class="ico"><rect x="4" y="3" width="16" height="18" rx="2"/></svg>Company</th><th><svg width="11" height="11" viewBox="0 0 24 24" class="ico"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Owner</th><th><svg width="11" height="11" viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Status</th></tr>
+        <tr><td><span class="cb"></span></td><td><b>Quote to approve</b><small>Due today</small></td><td><span class="co"><i style="background:#2D2C8F">KG</i>GRACE</span></td><td><span class="ow"><i style="background:#FEC2FF;color:#7A2D7A">SF</i>Stina F.</span></td><td><span class="pill lime">Waiting on you</span></td></tr>
+        <tr><td><span class="cb"></span></td><td><b>Outreach draft</b><small>Due Dec 11</small></td><td><span class="co"><i style="background:#7A2D7A">SL</i>Spring lookbook</span></td><td><span class="ow"><i style="background:#EEEEFF;color:#413FDE">A</i>Agent</span></td><td><span class="pill bl">In review</span></td></tr>
+        <tr><td><span class="cb"></span></td><td><b>Booking to confirm</b><small>Due Dec 14</small></td><td><span class="co"><i style="background:#435500">KA</i>Katalog AB</span></td><td><span class="ow"><i style="background:#F4FFD6;color:#435500">EK</i>Elin K.</span></td><td><span class="pill gr">Pending</span></td></tr>
+        <tr><td><span class="cb"></span></td><td><b>Delivery to publish</b><small>Due Dec 15</small></td><td><span class="co"><i style="background:#413FDE">FB</i>Företag B</span></td><td><span class="ow"><i style="background:#1C1D1F;color:#fff">M</i>Moni</span></td><td><span class="pill lt">Ready</span></td></tr>
+        <tr><td><span class="cb"></span></td><td><b>Profile to link</b><small>Due Dec 16</small></td><td><span class="co"><i style="background:#1C1D1F">TL</i>Talent</span></td><td><span class="ow"><i style="background:#EEEEFF;color:#413FDE">A</i>Admin</span></td><td><span class="pill pk">Blocked</span></td></tr></table>
+      <div class="rf" id="rf">5 records · 0 selected</div>
+      <div class="bulk" id="bulk"><span id="bn">1 selected</span><u style="background:#413FDE">Approve</u><u style="background:#2E3033">Assign</u></div>
+    </div>
+  </div>
+</template>
+<script>taste.setup('board',(root,host)=>{
+  const R=matchMedia('(prefers-reduced-motion: reduce)').matches;const $=s=>root.querySelector(s),$$=s=>[...root.querySelectorAll(s)];
+  let paused=false;const btn=$('.pause');btn.onclick=()=>{paused=!paused;host.classList.toggle('paused',paused);btn.textContent=paused?'Play motion':'Pause motion';btn.setAttribute('aria-pressed',paused)};
+  const ids=[];const loop=(ms,fn)=>{fn(0);if(R)return;let i=0;ids.push(setInterval(()=>{if(!paused)fn(++i)},ms))};
+  // phone
+  const fl=$$('#pfl span');loop(2400,i=>fl.forEach((s,j)=>s.classList.toggle('on',j===(i+1)%3)));
+  const ti=$$('#ptl .ti');loop(1600,i=>ti.forEach((t,j)=>t.classList.toggle('now',j===(i+1)%3)));
+  loop(2000,i=>{$('#prc').classList.toggle('hv',i%2===1);$('#pacc').classList.toggle('hv',i%2===1)});
+  const tb=$$('#ptb > div');loop(2800,i=>tb.forEach((t,j)=>t.classList.toggle('on',j===i%4)));
+  // components
+  loop(1800,i=>{$('#cin').classList.toggle('fc',i%2===0);$('#cacc').classList.toggle('hv',i%3===1);$('#ctg').classList.toggle('on',i%4!==3)});
+  const mb=$$('#msb i');loop(1200,i=>{const n=(i+3)%5;mb.forEach((b,j)=>b.classList.toggle('on',j<Math.max(n,1)));$('#msn').textContent=Math.max(n,1)+' / 4'});
+  const qs=['Search records, people, projects…','Företag A','Spring lookbook','Stina F.'];loop(2200,i=>{$('#cq').textContent=qs[i%4];$('#cq').style.color=i%4?'#1C1D1F':'#8A8C91'});
+  // desktop
+  const dn=$$('#dnav a'),dl=$$('#dlist .lr');loop(1700,i=>{dn.forEach((a,j)=>a.classList.toggle('on',j===[0,2,3,0,6][i%5]));dl.forEach((r,j)=>r.classList.toggle('new',j===i%5))});
+  // type
+  const tt=$('#tt');loop(2600,i=>{tt.style.transform=`translateY(${-34*(i%3)}px)`});
+  // workflow: stages advance
+  const nd=$$('#wf .nd'),lk=$$('#wf .lk u');const st=[['Completed','lt'],['Running','lime'],['Next','gr']];
+  loop(1600,i=>{const k=(i+1)%4;nd.forEach((n,j)=>{const s=j<k?0:j===k?1:2;const e=n.querySelector('.s');e.textContent=st[s][0];e.className='s pill '+st[s][1];n.classList.toggle('run',s===1)});lk.forEach((u,j)=>u.style.height=(j<k?100:0)+'%')});
+  // records: tabs, select, bulk bar
+  const rt=$$('#rt span');loop(3000,i=>rt.forEach((s,j)=>s.classList.toggle('on',j===i%4)));
+  const rows=$$('#tbl tr').slice(1);loop(1300,i=>{const n=(i+1)%6;const sel=n===0?[]:n<=2?[0]:n<=4?[0,2]:[];rows.forEach((r,j)=>r.classList.toggle('sel',sel.includes(j)));$('#bulk').classList.toggle('up',sel.length>0);$('#bn').textContent=sel.length+' selected';$('#rf').textContent='5 records · '+sel.length+' selected'});
+  return ()=>ids.forEach(clearInterval);
+});</script>
+
+
+<template id="palette" data-name="Palette · Clear Workspace" data-w="640">
+  <style>
+    :host{display:block;background:var(--taste-ground);font-family:var(--taste-sans);color:var(--taste-ink);padding:24px;letter-spacing:-.01em}
+    .strip{display:flex;height:120px;border-radius:12px;overflow:hidden;border:1px solid var(--taste-line)}
+    dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin:20px 0 0}
+    dl div{display:grid;grid-template-columns:28px 1fr;gap:2px 12px}
+    dt{grid-row:span 2;width:28px;height:28px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+    dd{margin:0;font-size:13px;line-height:18px;color:var(--taste-ink-soft)}
+    dd b{font-weight:500;color:var(--taste-ink)}
+  </style>
+  <div class="strip">
+    <i style="flex:40;background:#FFFFFF"></i><i style="flex:30;background:#F7F7F8"></i><i style="flex:8;background:#413FDE"></i>
+    <i style="flex:5;background:#1C1D1F"></i><i style="flex:4;background:#EBEBED"></i><i style="flex:3;background:#F5F5FF"></i>
+    <i style="flex:3;background:#E5FE88"></i><i style="flex:2;background:#F4FFD6"></i><i style="flex:2;background:#FEC2FF"></i><i style="flex:2;background:#FFF0FF"></i>
+  </div>
+  <dl>
+    <div><dt style="background:#FFFFFF"></dt><dd><b>#FFFFFF</b> surface</dd><dd>page, cards, controls</dd></div>
+    <div><dt style="background:#F7F7F8"></dt><dd><b>#F7F7F8</b> panel</dd><dd>sidebars, grouped areas, table head</dd></div>
+    <div><dt style="background:#413FDE"></dt><dd><b>#413FDE</b> blue</dd><dd>primary button, focus, toggle, progress</dd></div>
+    <div><dt style="background:#1C1D1F"></dt><dd><b>#1C1D1F</b> ink</dd><dd>text, logo, tertiary button, bulk bar</dd></div>
+    <div><dt style="background:#5C5E63"></dt><dd><b>#5C5E63</b> ink 2</dd><dd>body, icons, labels</dd></div>
+    <div><dt style="background:#8A8C91"></dt><dd><b>#8A8C91</b> ink 3</dd><dd>lead words of headings, meta</dd></div>
+    <div><dt style="background:#EBEBED"></dt><dd><b>#EBEBED</b> hairline</dd><dd>card borders, row rules</dd></div>
+    <div><dt style="background:#F5F5FF"></dt><dd><b>#F5F5FF</b> selected</dd><dd>selected row; #EEEEFF for blue pills</dd></div>
+    <div><dt style="background:#E5FE88"></dt><dd><b>#E5FE88 · #F4FFD6</b> lime</dd><dd>"waiting on you", done; ink #435500</dd></div>
+    <div><dt style="background:#FEC2FF"></dt><dd><b>#FEC2FF · #FFF0FF</b> pink</dd><dd>new, blocked, draft; ink #7A2D7A</dd></div>
+  </dl>
+</template>
+
+<template id="fonts" data-name="Fonts · Inter Tight and Inter" data-w="640">
+  <style>
+    :host{display:block;background:var(--taste-ground);color:var(--taste-ink);padding:24px}
+    .row{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--taste-line)}
+    .row:first-child{border-top:0;padding-top:0}
+    .aa{font-size:104px;line-height:1;letter-spacing:-.04em}
+    .abc{font-size:15px;line-height:22px;word-break:break-all;color:var(--taste-ink-soft)}
+    ul{list-style:none;margin:12px 0 0;padding:0;font-size:14px;line-height:24px}
+    ul span{color:var(--taste-ink-faint);font-weight:400}
+    .name{font:500 12px/16px var(--taste-sans);color:var(--taste-ink-soft);margin-top:10px}
+  </style>
+  <div class="row" style="font-family:var(--taste-head)">
+    <div><div class="aa" style="font-weight:600">Aa</div><div class="name">Inter Tight · headings</div></div>
+    <div><div class="abc" style="letter-spacing:-.02em">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 åäö</div>
+      <ul style="letter-spacing:-.01em"><li style="font-weight:500">Medium 500 <span>· numbers in stats, record names</span></li><li style="font-weight:600">Semibold 600 <span>· headings, totals</span></li></ul></div>
+  </div>
+  <div class="row" style="font-family:var(--taste-sans);letter-spacing:-.01em">
+    <div><div class="aa" style="font-size:96px">Aa</div><div class="name">Inter · interface</div></div>
+    <div><div class="abc">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+      <ul><li style="font-weight:400">Regular 400 <span>· body, cells, meta</span></li><li style="font-weight:500">Medium 500 <span>· controls, labels, pills</span></li><li style="font-weight:600">Semi Bold 600 <span>· column heads, avatar initials</span></li></ul></div>
+  </div>
+</template>
+
+<template id="type" data-name="Type scale · Clear Workspace" data-w="640">
+  <style>
+    :host{display:block;background:var(--taste-ground);color:var(--taste-ink);padding:24px;font-family:var(--taste-sans);letter-spacing:-.01em}
+    .r{display:grid;grid-template-columns:1fr 220px;gap:16px;align-items:baseline;padding:12px 0;border-top:1px solid var(--taste-line)}
+    .r:first-child{border-top:0;padding-top:0}
+    .l{font-size:12px;line-height:16px;color:var(--taste-ink-faint);text-align:right}
+    .h{font-family:var(--taste-head);font-weight:600;letter-spacing:-.02em}.h span{color:#8A8C91}
+  </style>
+  <div class="r"><div class="h" style="font-size:40px;line-height:44px"><span>Good morning,</span> Elin.</div><div class="l">display · Inter Tight 600 · 40/44 · −2%</div></div>
+  <div class="r"><div class="h" style="font-size:22px;line-height:28px"><span>Components</span> built for scanning.</div><div class="l">heading · Inter Tight 600 · 22/28 · −2%</div></div>
+  <div class="r"><div style="font-weight:600;font-size:15px;line-height:20px">Quote to approve</div><div class="l">record name · Inter 600 · 15/20 · −1%</div></div>
+  <div class="r"><div style="font-size:14px;line-height:20px;color:var(--taste-ink-soft)">Deadline moves if the client is late.</div><div class="l">body · Inter 400 · 14/20 · −1%</div></div>
+  <div class="r"><div style="font-weight:500;font-size:13px;line-height:16px">Accept</div><div class="l">control · Inter 500 · 13/16 · −1%</div></div>
+  <div class="r"><div style="font-size:12px;line-height:16px;color:var(--taste-ink-faint)">Due Dec 11</div><div class="l">meta · Inter 400 · 12/16 · −1%</div></div>
+  <div class="r"><div style="font:500 12px/16px var(--taste-sans)"><span style="background:#F4FFD6;color:#435500;border-radius:6px;padding:2px 8px">Ready</span></div><div class="l">pill · Inter 500 · 12/16 · r6</div></div>
+</template>
+
+<template id="signature" data-name="Signature · records table with a floating bulk bar" data-w="900">
+  <style>
+    :host{display:block;background:var(--taste-panel);padding:32px;font-family:var(--taste-sans);color:var(--taste-ink);letter-spacing:-.01em}
+    .card{position:relative;background:#fff;border:1px solid var(--taste-line);border-radius:12px;box-shadow:var(--taste-shadow);padding-bottom:64px}
+    .hd{display:flex;align-items:center;gap:10px;padding:18px 20px 12px}
+    .hd h2{margin:0;font:600 22px/28px var(--taste-head);letter-spacing:-.02em}
+    .cnt{font-size:12px;color:var(--taste-ink-faint);background:var(--taste-panel);border-radius:6px;padding:1px 7px}
+    .new{margin-left:auto;all:unset;margin-left:auto;cursor:pointer;height:32px;padding:0 12px;border-radius:8px;background:var(--taste-accent);color:#fff;font:500 13px var(--taste-sans);display:flex;align-items:center;gap:6px}
+    .new:hover{background:#3735C9}.new:focus-visible{box-shadow:0 0 0 3px rgba(65,63,222,.18)}
+    .tabs{display:flex;gap:4px;padding:0 20px 12px;align-items:center}
+    .tab{all:unset;cursor:pointer;font:500 13px var(--taste-sans);color:var(--taste-ink-soft);padding:5px 10px;border-radius:6px}
+    .tab:hover{background:var(--taste-panel)}.tab[aria-selected=true]{background:var(--taste-panel);color:var(--taste-ink)}
+    .tab:focus-visible{outline:1px solid var(--taste-accent);box-shadow:0 0 0 3px rgba(65,63,222,.18)}
+    .flt{margin-left:auto;color:var(--taste-ink-soft)}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th{font-weight:500;color:var(--taste-ink-soft);text-align:left;height:36px;padding:0 12px;border-top:1px solid var(--taste-line);border-bottom:1px solid var(--taste-line);white-space:nowrap}
+    th svg{vertical-align:-3px;margin-right:6px}
+    td{height:48px;padding:0 12px;border-bottom:1px solid var(--taste-line);white-space:nowrap}
+    tr.sel td{background:#F5F5FF}
+    tbody tr:hover td{background:#FBFBFB}tbody tr.sel:hover td{background:#F0F0FF}
+    td b{font-weight:500;display:block}td small{color:var(--taste-ink-faint);font-size:12px}
+    .cb{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--taste-control-line);vertical-align:middle;box-sizing:border-box}
+    .sel .cb{background:var(--taste-accent);border-color:var(--taste-accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.3 2.3L10.5 4.8' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+    .co{display:inline-flex;align-items:center;gap:8px}
+    .co i{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;font:600 8px var(--taste-sans);color:#fff;font-style:normal}
+    .av{display:inline-flex;align-items:center;gap:8px}
+    .av i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font:600 8px var(--taste-sans);font-style:normal}
+    .pill{font:500 12px/16px var(--taste-sans);border-radius:6px;padding:2px 8px}
+    .lime{background:#E5FE88;color:#2F3B00}.lt{background:#F4FFD6;color:#435500}.bl{background:#EEEEFF;color:#413FDE}.pk{background:#FFF0FF;color:#7A2D7A}.gr{background:var(--taste-panel);color:var(--taste-ink-soft)}
+    .foot{position:absolute;left:20px;bottom:22px;font-size:12px;color:var(--taste-ink-faint)}
+    .bulk{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:#1C1D1F;border-radius:10px;padding:6px 6px 6px 14px;box-shadow:0 6px 16px rgba(0,0,0,.18);color:#fff;font:500 13px var(--taste-sans)}
+    .bulk span{margin-right:12px}
+    .bulk button{all:unset;cursor:pointer;height:28px;padding:0 12px;border-radius:6px;font:500 13px var(--taste-sans)}
+    .bulk .a{background:var(--taste-accent)}.bulk .a:hover{background:#5250E6}
+    .bulk .b{background:#2E3033}.bulk .b:hover{background:#3A3C40}
+    .bulk button:focus-visible{box-shadow:0 0 0 2px #fff}
+  </style>
+  <div class="card">
+    <div class="hd"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5C5E63" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg><h2>Waiting for you</h2><span class="cnt">5</span>
+      <button class="new" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New</button></div>
+    <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" type="button">All</button><button class="tab" role="tab" aria-selected="false" type="button">To approve</button><button class="tab" role="tab" aria-selected="false" type="button">Bookings</button><button class="tab" role="tab" aria-selected="false" type="button">Deliveries</button>
+      <svg class="flt" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C5E63" stroke-width="1.6" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg></div>
+    <table>
+      <thead><tr><th style="width:14px"><span class="cb"></span></th>
+        <th><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5C5E63" stroke-width="1.8" stroke-linecap="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>Item</th>
+        <th><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5C5E63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8h1M14 8h1M9 12h1M14 12h1M10 21v-4h4v4"/></svg>Company</th>
+        <th><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5C5E63" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Owner</th>
+        <th><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5C5E63" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Status</th></tr></thead>
+      <tbody>
+        <tr class="sel"><td><span class="cb"></span></td><td><b>Quote to approve</b><small>Due today</small></td><td><span class="co"><i style="background:#2D2C8F">KG</i>Konsult GR</span></td><td><span class="av"><i style="background:#FEC2FF;color:#7A2D7A">SF</i>Stina F.</span></td><td><span class="pill lime">Waiting on you</span></td></tr>
+        <tr><td><span class="cb"></span></td><td><b>Outreach draft</b><small>Due Dec 11</small></td><td><span class="co"><i style="background:#7A2D7A">SL</i>Spring lookbook</span></td><td><span class="av"><i style="background:#EEEEFF;color:#413FDE">A</i>Agent</span></td><td><span class="pill bl">In review</span></td></tr>
+        <tr><td><span class="cb"></span></td><td><b>Booking to confirm</b><small>Due Dec 14</small></td><td><span class="co"><i style="background:#435500">KA</i>Katalog AB</span></td><td><span class="av"><i style="background:#F4FFD6;color:#435500">EK</i>Elin K.</span></td><td><span class="pill gr">Pending</span></td></tr>
+        <tr><td><span class="cb"></span></td><td><b>Delivery to publish</b><small>Due Dec 15</small></td><td><span class="co"><i style="background:#413FDE">FB</i>Företag B</span></td><td><span class="av"><i style="background:#1C1D1F;color:#fff">M</i>Moni</span></td><td><span class="pill lt">Ready</span></td></tr>
+      </tbody>
+    </table>
+    <div class="foot">4 records · 1 selected</div>
+    <div class="bulk"><span>1 selected</span><button class="a" type="button">Approve</button><button class="b" type="button">Assign</button></div>
+  </div>
+</template>
+<script>taste.setup('signature',(root)=>{const tabs=[...root.querySelectorAll('[role=tab]')];tabs.forEach(t=>t.addEventListener('click',()=>tabs.forEach(x=>x.setAttribute('aria-selected',x===t))));});</script>
+
+<template id="buttons" data-name="Button · primary, secondary, tertiary; rest, hover, press, focus, disabled" data-w="640">
+  <style>
+    :host{display:block;background:var(--taste-ground);padding:24px;font-family:var(--taste-sans);color:var(--taste-ink);letter-spacing:-.01em}
+    .g{display:grid;grid-template-columns:80px repeat(5,minmax(0,1fr));gap:12px 8px;align-items:center;justify-items:start}
+    .h{font-size:12px;color:var(--taste-ink-faint)}
+    button{all:unset;box-sizing:border-box;height:32px;padding:0 12px;border-radius:8px;font:500 13px var(--taste-sans);letter-spacing:-.01em;white-space:nowrap;cursor:pointer;transition:background 120ms var(--taste-ease),box-shadow 120ms var(--taste-ease)}
+    .p{background:#413FDE;color:#fff}.p:hover,.p.hv{background:#3735C9}.p:active,.p.pr{background:#2C2AA8}
+    .s{background:#fff;color:#1C1D1F;box-shadow:inset 0 0 0 1px #DCDDE0,0 1px 2px rgba(0,0,0,.04)}.s:hover,.s.hv{background:#F7F7F8}.s:active,.s.pr{background:#EBEBED}
+    .t{background:#1C1D1F;color:#fff}.t:hover,.t.hv{background:#2E3033}.t:active,.t.pr{background:#000}
+    button:focus-visible,.fc{box-shadow:0 0 0 1px #fff,0 0 0 2px #413FDE,0 0 0 5px rgba(65,63,222,.18)!important}
+    .d{background:#F7F7F8!important;color:#B5B7BC!important;box-shadow:inset 0 0 0 1px #EBEBED!important;cursor:not-allowed}
+  </style>
+  <div class="g">
+    <span></span><span class="h">rest</span><span class="h">hover</span><span class="h">press</span><span class="h">focus</span><span class="h">disabled</span>
+    <span class="h">primary</span><button class="p" type="button">Accept</button><button class="p hv" type="button" tabindex="-1">Accept</button><button class="p pr" type="button" tabindex="-1">Accept</button><button class="p fc" type="button" tabindex="-1">Accept</button><button class="p d" type="button" disabled>Accept</button>
+    <span class="h">secondary</span><button class="s" type="button">Not now</button><button class="s hv" type="button" tabindex="-1">Not now</button><button class="s pr" type="button" tabindex="-1">Not now</button><button class="s fc" type="button" tabindex="-1">Not now</button><button class="s d" type="button" disabled>Not now</button>
+    <span class="h">tertiary</span><button class="t" type="button">Ask Moni</button><button class="t hv" type="button" tabindex="-1">Ask Moni</button><button class="t pr" type="button" tabindex="-1">Ask Moni</button><button class="t fc" type="button" tabindex="-1">Ask Moni</button><button class="t d" type="button" disabled>Ask Moni</button>
+  </div>
+</template>
+
+<template id="pills" data-name="Status pills and chips · tint fill with dark ink" data-w="520">
+  <style>
+    :host{display:block;background:var(--taste-ground);padding:24px;font-family:var(--taste-sans);color:var(--taste-ink);letter-spacing:-.01em}
+    .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .row+.row{margin-top:16px}
+    .pill{font:500 12px/16px var(--taste-sans);border-radius:6px;padding:2px 8px;display:inline-flex;align-items:center;gap:6px}
+    .pill i{width:6px;height:6px;border-radius:50%}
+    .lime{background:#E5FE88;color:#2F3B00}.lt{background:#F4FFD6;color:#435500}.bl{background:#EEEEFF;color:#413FDE}.pk{background:#FFF0FF;color:#7A2D7A}.gr{background:#F7F7F8;color:#5C5E63}
+    .chip{font:500 13px var(--taste-sans);height:28px;padding:0 10px;border-radius:8px;display:inline-flex;align-items:center;gap:8px;background:#fff;box-shadow:inset 0 0 0 1px #DCDDE0}
+    .chip i{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font:600 7px var(--taste-sans);font-style:normal}
+    .stack{display:flex}.stack i{width:24px;height:24px;border-radius:50%;border:2px solid #fff;margin-left:-6px;display:grid;place-items:center;font:600 9px var(--taste-sans);font-style:normal}
+    .stack i:first-child{margin-left:0}
+    .more{font-size:12px;color:var(--taste-ink-faint);margin-left:8px}
+  </style>
+  <div class="row"><span class="pill lime">Waiting on you</span><span class="pill bl"><i style="background:#413FDE"></i>In review</span><span class="pill pk"><i style="background:#7A2D7A"></i>New</span><span class="pill lt"><i style="background:#7C9A1F"></i>Done</span><span class="pill gr">Pending</span><span class="pill pk">Blocked</span></div>
+  <div class="row"><span class="chip">Photo</span><span class="chip"><i style="background:#EEEEFF;color:#413FDE">FA</i>Företag A</span><span class="chip"><i style="background:#FEC2FF;color:#7A2D7A">SF</i>Stina F.</span></div>
+  <div class="row"><span class="stack"><i style="background:#FEC2FF;color:#7A2D7A">EL</i><i style="background:#E5FE88;color:#2F3B00">SF</i><i style="background:#EEEEFF;color:#413FDE">RK</i></span><span class="more">+3 on this project</span></div>
+</template>
+
+<template id="field" data-name="Field · input with focus ring, select, search with shortcut, toggle" data-w="520">
+  <style>
+    :host{display:block;background:var(--taste-ground);padding:24px;font-family:var(--taste-sans);color:var(--taste-ink);letter-spacing:-.01em}
+    label{display:block;font:500 12px/16px var(--taste-sans);color:var(--taste-ink-soft);margin-bottom:6px}
+    .f{margin-bottom:16px}
+    .in{display:flex;align-items:center;height:36px;padding:0 12px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px #DCDDE0,0 1px 2px rgba(0,0,0,.04);transition:box-shadow 120ms var(--taste-ease)}
+    .in:hover{box-shadow:inset 0 0 0 1px #C5C7CC,0 1px 2px rgba(0,0,0,.04)}
+    .in:focus-within,.in.fc{box-shadow:inset 0 0 0 1px #413FDE,0 0 0 3px rgba(65,63,222,.18)}
+    .in input,.in select{all:unset;flex:1;font:14px var(--taste-sans);letter-spacing:-.01em;color:var(--taste-ink)}
+    .in input::placeholder{color:#8A8C91}
+    .k{font:500 11px var(--taste-sans);color:#5C5E63;background:#F7F7F8;border:1px solid #EBEBED;border-radius:5px;padding:1px 6px}
+    .in svg{flex:none;margin-right:8px}
+    .tg{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;cursor:pointer;margin:0;color:var(--taste-ink)}
+    .tg input{all:unset;width:30px;height:18px;border-radius:999px;background:#DCDDE0;position:relative;cursor:pointer;transition:background 120ms var(--taste-ease)}
+    .tg input::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform 120ms var(--taste-ease)}
+    .tg input:checked{background:#413FDE}.tg input:checked::after{transform:translateX(12px)}
+    .tg input:focus-visible{box-shadow:0 0 0 3px rgba(65,63,222,.18)}
+  </style>
+  <div class="f"><label for="b">Budget range</label><div class="in fc"><input id="b" value="40 000 – 60 000 SEK"></div></div>
+  <div class="f"><label for="s">Stage</label><div class="in"><select id="s"><option>Shooting</option><option>Editing</option><option>Delivered</option></select><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5C5E63" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></div>
+  <div class="f"><div class="in"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C5E63" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="Search records, people, projects…" aria-label="Search"><span class="k">⌘K</span></div></div>
+  <label class="tg"><input type="checkbox" checked> Visible to client</label>
+</template>
+
+<template id="record" data-name="Record card · attributes and milestones" data-w="560">
+  <style>
+    :host{display:block;background:var(--taste-panel);padding:24px;font-family:var(--taste-sans);color:var(--taste-ink);letter-spacing:-.01em}
+    .g{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;align-items:start}
+    .card{background:#fff;border:1px solid var(--taste-line);border-radius:12px;box-shadow:var(--taste-shadow)}
+    .hd{display:flex;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--taste-line)}
+    .ic{width:28px;height:28px;border-radius:7px;background:#F7F7F8;border:1px solid var(--taste-line);display:grid;place-items:center}
+    .hd b{display:block;font:600 15px/20px var(--taste-head);letter-spacing:-.02em}.hd small{font-size:12px;color:var(--taste-ink-faint)}
+    dl{margin:0;padding:6px 16px 10px;display:grid;grid-template-columns:auto 1fr;gap:0 16px;font-size:13px}
+    dt,dd{margin:0;height:34px;display:flex;align-items:center;gap:8px}
+    dt{color:var(--taste-ink-soft)}
+    dd i{width:16px;height:16px;border-radius:4px;display:grid;place-items:center;font:600 7px var(--taste-sans);font-style:normal}
+    .pill{font:500 12px/16px var(--taste-sans);border-radius:6px;padding:2px 8px;background:#E5FE88;color:#2F3B00}
+    .ms{padding:14px 16px}
+    .ms small{font-size:12px;color:var(--taste-ink-faint)}
+    .ms b{display:block;font:600 28px/34px var(--taste-head);letter-spacing:-.02em;margin:4px 0 10px}
+    .bar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+    .bar i{height:6px;border-radius:3px;background:#EBEBED}.bar i.on{background:#413FDE}
+    .ms p{margin:12px 0 0;font-size:12px;color:var(--taste-ink-soft)}
+  </style>
+  <div class="g">
+    <div class="card">
+      <div class="hd"><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5C5E63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><div><b>Spring lookbook</b><small>Project · 3 of 4 done</small></div></div>
+      <dl>
+        <dt><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5C5E63" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/></svg>Company</dt><dd><i style="background:#413FDE;color:#fff">FA</i>Företag A</dd>
+        <dt><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5C5E63" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Owner</dt><dd><i style="background:#FEC2FF;color:#7A2D7A;border-radius:50%">SF</i>Stina F.</dd>
+        <dt><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5C5E63" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Deadline</dt><dd>Jan 12, 2027</dd>
+        <dt><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5C5E63" stroke-width="1.8" stroke-linecap="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Stage</dt><dd><span class="pill">Shooting</span></dd>
+      </dl>
+    </div>
+    <div class="card ms"><small>Milestones</small><b>3 / 4</b><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><p>Delivery due Jan 20</p></div>
+  </div>
+</template>
+
+<template id="workflow" data-name="Workflow · steps done, running and next" data-w="440">
+  <style>
+    :host{display:block;background:var(--taste-panel);padding:24px;font-family:var(--taste-sans);color:var(--taste-ink);letter-spacing:-.01em}
+    .n{position:relative;background:#fff;border:1px solid var(--taste-line);border-radius:10px;padding:12px 14px;box-shadow:var(--taste-shadow)}
+    .n.run{border-color:#B9D64F;box-shadow:0 0 0 3px #F4FFD6}
+    .top{display:flex;align-items:center;gap:8px}
+    .top b{font-weight:600;font-size:14px}
+    .k{margin-left:auto;font:500 11px var(--taste-sans);color:var(--taste-ink-soft);border:1px solid var(--taste-line);border-radius:6px;padding:1px 7px}
+    .s{font-size:12px;color:var(--taste-ink-faint);margin:4px 0 0 24px}
+    .st{position:absolute;right:0;top:-24px;font:500 11px/16px var(--taste-sans);border-radius:6px;padding:1px 8px}
+    .link{width:1px;height:40px;background:#B9D64F;margin-left:50%;position:relative}
+    .link::after{content:"";position:absolute;left:-3.5px;bottom:-4px;width:8px;height:8px;border-radius:50%;background:#fff;border:1px solid #B9D64F;box-sizing:border-box}
+    .link.nx{background:#DCDDE0}.link.nx::after{border-color:#DCDDE0}
+    .ic{width:16px;height:16px;flex:none}
+  </style>
+  <div style="height:22px"></div>
+  <div class="n"><span class="st" style="background:#F4FFD6;color:#435500">Completed</span><div class="top"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#5C5E63" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg><b>Quote sent</b><span class="k">Client</span></div><div class="s">Sent to Företag A on Dec 8</div></div>
+  <div class="link"></div>
+  <div class="n run"><span class="st" style="background:#E5FE88;color:#2F3B00">Running</span><div class="top"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#435500" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Waiting 2 days</b><span class="k">Auto-extend</span></div><div class="s">Deadline moves if the client is late</div></div>
+  <div class="link nx"></div>
+  <div class="n"><span class="st" style="background:#F7F7F8;color:#5C5E63">Next</span><div class="top"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#5C5E63" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><b>Client approves</b><span class="k">Quote</span></div><div class="s">Starts the booking</div></div>
+</template>
+
+<template id="application" data-name="Application · notification settings" data-w="600">
+  <style>
+    :host{display:block;background:var(--taste-panel);padding:28px;font-family:var(--taste-sans);color:var(--taste-ink);letter-spacing:-.01em}
+    .card{background:#fff;border:1px solid var(--taste-line);border-radius:12px;box-shadow:var(--taste-shadow)}
+    .hd{padding:18px 20px 14px;border-bottom:1px solid var(--taste-line)}
+    h3{margin:0;font:600 22px/28px var(--taste-head);letter-spacing:-.02em}h3 span{color:#8A8C91}
+    .hd p{margin:4px 0 0;font-size:13px;color:var(--taste-ink-soft)}
+    .r{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--taste-line)}
+    .r b{font-weight:500;font-size:14px;display:flex;align-items:center;gap:8px}.r small{display:block;font-size:12px;color:var(--taste-ink-faint);margin-top:2px}
+    .pill{font:500 12px/16px var(--taste-sans);border-radius:6px;padding:2px 8px}
+    .tg{all:unset;width:30px;height:18px;border-radius:999px;background:#DCDDE0;position:relative;cursor:pointer;transition:background 120ms var(--taste-ease)}
+    .tg::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform 120ms var(--taste-ease)}
+    .tg:checked{background:#413FDE}.tg:checked::after{transform:translateX(12px)}
+    .tg:focus-visible{box-shadow:0 0 0 3px rgba(65,63,222,.18)}
+    .sel{all:unset;height:32px;padding:0 30px 0 10px;border-radius:8px;font:500 13px var(--taste-sans);box-shadow:inset 0 0 0 1px #DCDDE0,0 1px 2px rgba(0,0,0,.04);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235C5E63' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center}
+    .sel:focus-visible{box-shadow:inset 0 0 0 1px #413FDE,0 0 0 3px rgba(65,63,222,.18)}
+    .ft{display:flex;justify-content:flex-end;gap:8px;padding:14px 20px}
+    .ft button{all:unset;cursor:pointer;height:32px;padding:0 12px;border-radius:8px;font:500 13px var(--taste-sans)}
+    .ft .s{box-shadow:inset 0 0 0 1px #DCDDE0}.ft .s:hover{background:#F7F7F8}
+    .ft .p{background:#413FDE;color:#fff}.ft .p:hover{background:#3735C9}
+    .ft button:focus-visible{box-shadow:0 0 0 1px #fff,0 0 0 2px #413FDE,0 0 0 5px rgba(65,63,222,.18)}
+  </style>
+  <div class="card">
+    <div class="hd"><h3><span>Notifications,</span> your way.</h3><p>Moni pings you only when something waits on you.</p></div>
+    <div class="r"><div><b>Something is waiting on you <span class="pill" style="background:#E5FE88;color:#2F3B00">Waiting on you</span></b><small>Quotes to approve, bookings to confirm</small></div><input class="tg" type="checkbox" checked aria-label="Waiting on you alerts"></div>
+    <div class="r"><div><b>New assignments <span class="pill" style="background:#FFF0FF;color:#7A2D7A">New</span></b><small>When an agent sends you a brief</small></div><input class="tg" type="checkbox" checked aria-label="New assignment alerts"></div>
+    <div class="r"><div><b>Weekly summary</b><small>Bookings, deliveries and payouts</small></div><select class="sel" aria-label="Summary day"><option>Mondays</option><option>Fridays</option><option>Never</option></select></div>
+    <div class="ft"><button class="s" type="button">Cancel</button><button class="p" type="button">Save changes</button></div>
+  </div>
+</template>
+
+</body>
+</html>
